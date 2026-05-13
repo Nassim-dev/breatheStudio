@@ -1,0 +1,17 @@
+services:
+  web:
+    build: .
+    image: breathe-studio:latest
+    container_name: breathe-studio
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL

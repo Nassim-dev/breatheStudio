@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <%- include('partials/head') %>
+</head>
+<body>
+  <%- include('partials/header') %>
+
+  <main id="main">
+    <section class="page-hero" style="background: linear-gradient(135deg, #ebe3d4 50%, #d6c3a8 100%);">
+      <div class="container">
+        <h1 class="page-hero__title">Our Concept</h1>
+        <p class="page-hero__lead">Ici, tout commence par le souffle.</p>
+      </div>
+    </section>
+
+    <section class="section section--soft">
+      <div class="container">
+        <div class="grid grid--split">
+          <div>
+            <h2>Le souffle.<br />Le mouvement.<br />L’essentiel.</h2>
+            <hr class="divider" />
+          </div>
+          <div>
+            <p>Breathe Studio est né de l’envie de créer un espace où le mouvement devient une respiration.</p>
+            <p>Un lieu intime, pensé pour ralentir, se recentrer et reconnecter le corps et l’esprit à travers le <strong>Pilates Reformer</strong>.</p>
+            <p>Nous croyons en la puissance du mouvement conscient, en la force de la régularité et en la beauté des petits progrès.</p>
+            <p><strong>Ici, chaque détail est pensé pour votre bien-être.</strong></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid grid--4">
+          <div class="feature">
+            <svg class="feature__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M6 24c4-6 14-6 18 0s14 6 18 0M6 30c4-6 14-6 18 0s14 6 18 0" stroke-linecap="round"/>
+            </svg>
+            <h3 class="feature__title">Respirer</h3>
+            <p class="feature__desc">Reconnecter le mouvement au souffle.</p>
+          </div>
+          <div class="feature">
+            <svg class="feature__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="24" cy="10" r="4"/>
+              <path d="M24 14v18M16 20l8 4 8-4M18 40l6-8 6 8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <h3 class="feature__title">Bouger</h3>
+            <p class="feature__desc">Des cours exigeants mais accessibles.</p>
+          </div>
+          <div class="feature">
+            <svg class="feature__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M24 40s-14-8-14-20a8 8 0 0114-5 8 8 0 0114 5c0 12-14 20-14 20z" stroke-linejoin="round"/>
+            </svg>
+            <h3 class="feature__title">Ralentir</h3>
+            <p class="feature__desc">Créer une parenthèse dans le rythme parisien.</p>
+          </div>
+          <div class="feature">
+            <svg class="feature__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="16" cy="18" r="4"/><circle cx="32" cy="18" r="4"/>
+              <path d="M8 36c0-4 4-8 8-8s8 4 8 8M24 36c0-4 4-8 8-8s8 4 8 8" stroke-linecap="round"/>
+            </svg>
+            <h3 class="feature__title">Partager</h3>
+            <p class="feature__desc">Une communauté bienveillante et inspirante.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <div class="media-block__media" style="aspect-ratio: 16/7; background-image: linear-gradient(120deg, #b89a78, #d6c3a8);"></div>
+      </div>
+    </section>
+
+    <section class="section section--soft">
+      <div class="container">
+        <div class="media-block">
+          <div>
+            <span class="eyebrow">Notre vision</span>
+            <h2>Nous avons imaginé Breathe comme un lieu à taille humaine, où chaque détail contribue à une expérience plus apaisée et plus consciente du mouvement.</h2>
+            <a href="/studio" class="btn btn--link">En savoir plus sur le studio →</a>
+          </div>
+          <div class="media-block__media" style="background-image: linear-gradient(160deg, #8a6f55, #4a3525);"></div>
+        </div>
+      </div>
+    </section>
+
+    <%- include('partials/cta') %>
+  </main>
+
+  <%- include('partials/footer') %>
+</body>
+</html>

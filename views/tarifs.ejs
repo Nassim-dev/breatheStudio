@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <%- include('partials/head') %>
+</head>
+<body>
+  <%- include('partials/header') %>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container container--narrow" style="text-align:center;">
+        <span class="eyebrow">Tarifs</span>
+        <h1 class="page-hero__title">Choisissez la formule qui vous convient.</h1>
+        <p class="page-hero__lead" style="margin: 0 auto;">Des formules pensées pour s’adapter à votre rythme et à votre pratique.</p>
+      </div>
+    </section>
+
+    <section class="section section--soft">
+      <div class="container">
+        <div class="grid grid--3">
+          <div class="price-card">
+            <h3 class="price-card__name">Découverte</h3>
+            <p class="price-card__price">35€ <small>/ cours</small></p>
+            <p style="font-size: var(--fs-sm); color: var(--color-text-soft);">Premier cours pour découvrir le studio et la pratique.</p>
+            <div class="price-card__features">
+              <span>1 cours individuel d’essai</span>
+              <span>Accompagnement personnalisé</span>
+              <span>Sans engagement</span>
+            </div>
+            <a href="/contact" class="btn btn--ghost">Réserver</a>
+          </div>
+
+          <div class="price-card price-card--featured">
+            <h3 class="price-card__name">Carte 10 cours</h3>
+            <p class="price-card__price">320€ <small>/ 10 séances</small></p>
+            <p style="font-size: var(--fs-sm); color: var(--color-text-soft);">La formule la plus flexible pour pratiquer régulièrement.</p>
+            <div class="price-card__features">
+              <span>10 cours collectifs</span>
+              <span>Valable 4 mois</span>
+              <span>Réservation en ligne</span>
+            </div>
+            <a href="/contact" class="btn btn--primary">Réserver</a>
+          </div>
+
+          <div class="price-card">
+            <h3 class="price-card__name">Illimité mensuel</h3>
+            <p class="price-card__price">189€ <small>/ mois</small></p>
+            <p style="font-size: var(--fs-sm); color: var(--color-text-soft);">Pour une pratique intensive et engagée.</p>
+            <div class="price-card__features">
+              <span>Cours illimités</span>
+              <span>Engagement 3 mois</span>
+              <span>Accès prioritaire</span>
+            </div>
+            <a href="/contact" class="btn btn--ghost">Réserver</a>
+          </div>
+        </div>
+
+        <p style="text-align:center; margin-top: var(--space-7); font-size: var(--fs-sm); color: var(--color-muted);">
+          Des formules duo et cours particuliers sont également disponibles. <a href="/contact">Contactez-nous</a> pour en savoir plus.
+        </p>
+      </div>
+    </section>
+
+    <%- include('partials/cta') %>
+  </main>
+
+  <%- include('partials/footer') %>
+</body>
+</html>
