@@ -19,7 +19,7 @@ const app = express();
 const faqItems = JSON.parse(
   fs.readFileSync(path.join(__dirname, 'data', 'faq.json'), 'utf8')
 );
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3001;
 const isProd = process.env.NODE_ENV === 'production';
 const SITE_URL = process.env.SITE_URL || `http://localhost:${PORT}`;
 
