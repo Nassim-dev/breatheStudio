@@ -12,8 +12,13 @@ const hpp = require('hpp');
 const rateLimit = require('express-rate-limit');
 const { body, validationResult } = require('express-validator');
 const nodemailer = require('nodemailer');
+const fs = require('fs');
 
 const app = express();
+
+const faqItems = JSON.parse(
+  fs.readFileSync(path.join(__dirname, 'data', 'faq.json'), 'utf8')
+);
 const PORT = process.env.PORT || 3000;
 const isProd = process.env.NODE_ENV === 'production';
 const SITE_URL = process.env.SITE_URL || `http://localhost:${PORT}`;
@@ -33,6 +38,7 @@ app.use(helmet({
       'font-src': ["'self'", 'https://fonts.gstatic.com', 'data:'],
       'img-src': ["'self'", 'data:', 'https:'],
       'connect-src': ["'self'"],
+      'frame-src': ["'self'", 'https://www.openstreetmap.org'],
       'object-src': ["'none'"],
       'frame-ancestors': ["'none'"],
       'base-uri': ["'self'"],
@@ -130,10 +136,14 @@ app.get('/tarifs', render('tarifs', {
   description: 'Découvrez nos tarifs et formules pour le Pilates Reformer chez Breathe Studio.'
 }));
 
-app.get('/faq', render('faq', {
-  title: 'FAQ — Breathe Studio',
-  description: 'Toutes les réponses à vos questions sur les cours de Pilates Reformer chez Breathe Studio.'
-}));
+app.get('/faq', (req, res) => {
+  res.render('faq', {
+    title: 'FAQ — Breathe Studio',
+    description: 'Toutes les réponses à vos questions sur les cours de Pilates Reformer chez Breathe Studio.',
+    ogImage: '/images/og-default.jpg',
+    faqItems
+  });
+});
 
 app.get('/contact', csrfProtection, (req, res) => {
   res.render('contact', {

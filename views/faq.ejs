@@ -2,59 +2,67 @@
 <html lang="fr">
 <head>
   <%- include('partials/head') %>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": <%- JSON.stringify(faqItems.map(function (i) {
+      return {
+        '@type': 'Question',
+        name: i.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: Array.isArray(i.answer) ? i.answer.join(' ') : i.answer
+        }
+      };
+    })) %>
+  }
+  </script>
 </head>
 <body>
   <%- include('partials/header') %>
 
   <main id="main">
     <section class="page-hero">
-      <div class="container container--narrow" style="text-align:center;">
-        <span class="eyebrow">FAQ</span>
-        <h1 class="page-hero__title">Vos questions, nos réponses.</h1>
-        <p class="page-hero__lead" style="margin: 0 auto;">Tout ce que vous devez savoir avant votre première séance.</p>
+      <div class="container">
+        <div class="grid grid--split">
+          <div>
+            <span class="eyebrow">FAQ</span>
+            <h1 class="page-hero__title">Questions<br />fréquentes.</h1>
+            <hr class="divider" />
+            <p>Retrouvez ici les réponses aux questions que vous nous posez le plus souvent.</p>
+          </div>
+          <div class="media-block__media" style="background-image: linear-gradient(135deg, #d6c3a8, #8a6f55);"></div>
+        </div>
       </div>
     </section>
 
     <section class="section section--soft">
       <div class="container container--narrow">
-        <details class="faq-item" open>
-          <summary>Je n’ai jamais fait de Pilates Reformer, puis-je venir ?</summary>
-          <p>Oui, absolument. Nos cours Reformer Essentiel sont conçus pour les débutants. Nos coachs vous accompagnent pas à pas pour découvrir la machine et les bases de la pratique en toute sécurité.</p>
-        </details>
-
-        <details class="faq-item">
-          <summary>Combien de personnes par cours ?</summary>
-          <p>Nos cours collectifs accueillent un maximum de 6 personnes pour garantir un accompagnement personnalisé et un cadre intimiste.</p>
-        </details>
-
-        <details class="faq-item">
-          <summary>Que dois-je apporter ?</summary>
-          <p>Une tenue confortable, des chaussettes antidérapantes (ou vous pouvez en acheter au studio) et une bouteille d’eau. Nous fournissons tout le matériel nécessaire.</p>
-        </details>
-
-        <details class="faq-item">
-          <summary>Comment réserver un cours ?</summary>
-          <p>Vous pouvez réserver directement depuis notre <a href="/contact">page contact</a>, ou par téléphone. Un email de confirmation vous sera envoyé.</p>
-        </details>
-
-        <details class="faq-item">
-          <summary>Quelle est la politique d’annulation ?</summary>
-          <p>Les annulations sont possibles jusqu’à 12h avant le cours. Au-delà, la séance sera décomptée de votre carte.</p>
-        </details>
-
-        <details class="faq-item">
-          <summary>Le Pilates Reformer est-il adapté en cas de douleurs lombaires ?</summary>
-          <p>Le Pilates Reformer est souvent recommandé pour renforcer en douceur le centre du corps. Cependant, en cas de pathologie, nous vous conseillons de consulter votre médecin et d’en informer votre coach avant le cours.</p>
-        </details>
-
-        <details class="faq-item">
-          <summary>Proposez-vous des cours particuliers ?</summary>
-          <p>Oui, nous proposons des cours individuels et duos sur demande. <a href="/contact">Contactez-nous</a> pour plus d’informations.</p>
-        </details>
+        <% faqItems.forEach(function (item, idx) { %>
+          <details class="faq-item"<%= idx === 0 ? ' open' : '' %>>
+            <summary><%= item.question %></summary>
+            <% (Array.isArray(item.answer) ? item.answer : [item.answer]).forEach(function (p) { %>
+              <p><%= p %></p>
+            <% }); %>
+          </details>
+        <% }); %>
       </div>
     </section>
 
-    <%- include('partials/cta') %>
+    <section class="section">
+      <div class="container">
+        <div class="grid grid--split">
+          <div>
+            <h2>Une autre question ?</h2>
+            <hr class="divider" />
+            <p>Notre équipe est à votre écoute et vous répond avec plaisir.</p>
+            <a href="/contact" class="btn btn--link">Nous contacter →</a>
+          </div>
+          <div class="media-block__media" style="background-image: linear-gradient(135deg, #c9b89a, #6b4a2e);"></div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <%- include('partials/footer') %>
