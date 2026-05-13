@@ -19,7 +19,7 @@ npm install
 npm run dev
 ```
 
-Puis http://localhost:3000
+Puis http://localhost:3001
 
 ## Démarrage avec Docker
 
@@ -27,6 +27,8 @@ Puis http://localhost:3000
 cp .env.example .env
 docker compose up --build -d
 ```
+
+Puis http://localhost:4001
 
 ## Sécurité formulaires
 

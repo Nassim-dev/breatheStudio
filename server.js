@@ -286,5 +286,5 @@ app.use((err, req, res, _next) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`Breathe Studio en écoute sur ${SITE_URL}`);
+  console.log(`Breathe Studio prêt sur http://localhost:${PORT} (NODE_ENV=${process.env.NODE_ENV || 'development'}, SITE_URL=${SITE_URL})`);
 });
