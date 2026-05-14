@@ -23,6 +23,12 @@
     "express-validator": "^7.2.0",
     "helmet": "^7.1.0",
     "hpp": "^0.2.3",
+    "leaflet": "^1.9.4",
     "nodemailer": "^8.0.7"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.1",
+    "livereload": "^0.9.3",
+    "nodemon": "^3.1.4"
   }
 }
