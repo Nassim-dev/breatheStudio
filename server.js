@@ -29,7 +29,7 @@ app.set('views', path.join(__dirname, 'views'));
 app.disable('x-powered-by');
 
 app.use(helmet({
-  contentSecurityPolicy: {
+  contentSecurityPolicy: isProd ? {
     useDefaults: true,
     directives: {
       'default-src': ["'self'"],
@@ -38,13 +38,12 @@ app.use(helmet({
       'font-src': ["'self'", 'https://fonts.gstatic.com', 'data:'],
       'img-src': ["'self'", 'data:', 'https:'],
       'connect-src': ["'self'"],
-      'frame-src': ["'self'", 'https://www.openstreetmap.org'],
       'object-src': ["'none'"],
       'frame-ancestors': ["'none'"],
       'base-uri': ["'self'"],
       'form-action': ["'self'"]
     }
-  },
+  } : false,
   referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
   crossOriginEmbedderPolicy: false
 }));
@@ -59,6 +58,11 @@ app.use(express.static(path.join(__dirname, 'public'), {
   maxAge: isProd ? '30d' : 0,
   etag: true
 }));
+
+app.use('/vendor/leaflet', express.static(
+  path.join(__dirname, 'node_modules', 'leaflet', 'dist'),
+  { maxAge: isProd ? '365d' : 0, etag: true, immutable: isProd }
+));
 
 const csrfProtection = csrf({
   cookie: {
@@ -93,6 +97,7 @@ app.use((req, res, next) => {
   res.locals.siteUrl = SITE_URL;
   res.locals.canonical = SITE_URL + req.path.replace(/\/$/, '') || SITE_URL;
   res.locals.year = new Date().getFullYear();
+  res.locals.devReload = !isProd;
   next();
 });
 
