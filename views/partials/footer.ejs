@@ -46,3 +46,6 @@
 </footer>
 
 <script src="/js/main.js" defer></script>
+<% if (typeof devReload !== 'undefined' && devReload) { %>
+  <script src="//localhost:35729/livereload.js?snipver=1" defer></script>
+<% } %>

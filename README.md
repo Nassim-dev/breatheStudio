@@ -9,26 +9,37 @@ Site vitrine du studio de Pilates Reformer **Breathe Studio**.
 - **Docker** pour le déploiement
 - CSS pur avec variables globales (`:root`), pas de framework
 
-## Démarrage local
+## Démarrage local (Docker — recommandé)
 
 ```bash
 cp .env.example .env
-# Éditer .env (au minimum: COOKIE_SECRET)
+docker compose up --build
+```
 
+Puis http://localhost:4001
+
+### Hot reload activé par défaut
+
+- Le code source est **monté en volume** (`./server.js`, `./views`, `./public`,
+  `./data`) → les modifications sont prises en compte sans rebuild.
+- **nodemon** redémarre le serveur dès que `server.js` ou un fichier de
+  `data/` change.
+- **livereload** rafraîchit le navigateur tout seul quand tu modifies une
+  vue EJS, un CSS, un JS, un SVG ou un JSON (script injecté en dev sur
+  `:35729`).
+
+Tu ne dois donc plus jamais relancer Docker manuellement pour voir tes
+changements (sauf modification de `package.json` ou du `Dockerfile`).
+
+## Démarrage local (sans Docker)
+
+```bash
+cp .env.example .env
 npm install
 npm run dev
 ```
 
 Puis http://localhost:3001
-
-## Démarrage avec Docker
-
-```bash
-cp .env.example .env
-docker compose up --build -d
-```
-
-Puis http://localhost:4001
 
 ## Sécurité formulaires
 

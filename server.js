@@ -29,7 +29,7 @@ app.set('views', path.join(__dirname, 'views'));
 app.disable('x-powered-by');
 
 app.use(helmet({
-  contentSecurityPolicy: {
+  contentSecurityPolicy: isProd ? {
     useDefaults: true,
     directives: {
       'default-src': ["'self'"],
@@ -43,7 +43,7 @@ app.use(helmet({
       'base-uri': ["'self'"],
       'form-action': ["'self'"]
     }
-  },
+  } : false,
   referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
   crossOriginEmbedderPolicy: false
 }));
@@ -97,6 +97,7 @@ app.use((req, res, next) => {
   res.locals.siteUrl = SITE_URL;
   res.locals.canonical = SITE_URL + req.path.replace(/\/$/, '') || SITE_URL;
   res.locals.year = new Date().getFullYear();
+  res.locals.devReload = !isProd;
   next();
 });
 

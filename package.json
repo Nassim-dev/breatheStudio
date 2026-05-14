@@ -5,7 +5,9 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "dev": "NODE_ENV=development node server.js"
+    "dev:server": "nodemon --legacy-watch --watch server.js --watch data --ext js,json server.js",
+    "dev:reload": "livereload public views data --port 35729 --wait 120 --usepolling true --exts ejs,html,css,js,svg,json",
+    "dev": "concurrently --kill-others --names server,reload --prefix-colors blue,magenta \"npm:dev:server\" \"npm:dev:reload\""
   },
   "engines": {
     "node": ">=20"
@@ -23,5 +25,10 @@
     "hpp": "^0.2.3",
     "leaflet": "^1.9.4",
     "nodemailer": "^6.9.14"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.1",
+    "livereload": "^0.9.3",
+    "nodemon": "^3.1.4"
   }
 }
