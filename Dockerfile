@@ -5,7 +5,7 @@ COPY package.json ./
 RUN npm install --omit=dev --no-audit --no-fund
 
 FROM node:20-alpine AS runner
-ENV NODE_ENV=production
+ENV NODE_ENV=development
 WORKDIR /app
 
 RUN addgroup -S app && adduser -S app -G app
