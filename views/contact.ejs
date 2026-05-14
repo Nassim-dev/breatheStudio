@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
   <%- include('partials/head') %>
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css" />
 </head>
 <body>
   <%- include('partials/header') %>
@@ -94,14 +95,7 @@
             </div>
           </div>
 
-          <div class="contact-map" aria-label="Carte du studio">
-            <iframe
-              title="Carte — Breathe Studio Paris"
-              src="https://www.openstreetmap.org/export/embed.html?bbox=2.3590%2C48.8480%2C2.3720%2C48.8560&amp;layer=mapnik&amp;marker=48.8520%2C2.3635"
-              loading="lazy"
-              referrerpolicy="no-referrer"
-              style="border:0; width:100%; height:100%;"></iframe>
-          </div>
+          <div id="contact-map" class="contact-map" role="region" aria-label="Carte du studio Breathe à Paris"></div>
         </div>
       </div>
     </section>
@@ -183,5 +177,8 @@
   </main>
 
   <%- include('partials/footer') %>
+
+  <script src="/vendor/leaflet/leaflet.js" defer></script>
+  <script src="/js/contact-map.js" defer></script>
 </body>
 </html>

@@ -38,7 +38,6 @@ app.use(helmet({
       'font-src': ["'self'", 'https://fonts.gstatic.com', 'data:'],
       'img-src': ["'self'", 'data:', 'https:'],
       'connect-src': ["'self'"],
-      'frame-src': ["'self'", 'https://www.openstreetmap.org'],
       'object-src': ["'none'"],
       'frame-ancestors': ["'none'"],
       'base-uri': ["'self'"],
@@ -59,6 +58,11 @@ app.use(express.static(path.join(__dirname, 'public'), {
   maxAge: isProd ? '30d' : 0,
   etag: true
 }));
+
+app.use('/vendor/leaflet', express.static(
+  path.join(__dirname, 'node_modules', 'leaflet', 'dist'),
+  { maxAge: isProd ? '365d' : 0, etag: true, immutable: isProd }
+));
 
 const csrfProtection = csrf({
   cookie: {
