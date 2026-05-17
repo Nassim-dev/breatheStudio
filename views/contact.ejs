@@ -133,32 +133,25 @@
           <div class="form__row">
             <div class="form__group">
               <label for="name" class="form__label">Prénom et nom <span aria-hidden="true">*</span></label>
-              <input id="name" class="form__input" type="text" name="name" required minlength="2" maxlength="80"
+              <input id="name" class="form__input" type="text" name="name" required minlength="2" maxlength="50"
                      autocomplete="name" value="<%= formData.name || '' %>" />
             </div>
             <div class="form__group">
               <label for="email" class="form__label">E-mail <span aria-hidden="true">*</span></label>
-              <input id="email" class="form__input" type="email" name="email" required maxlength="120"
+              <input id="email" class="form__input" type="email" name="email" required maxlength="100"
                      autocomplete="email" value="<%= formData.email || '' %>" />
             </div>
           </div>
 
-          <div class="form__row">
-            <div class="form__group">
-              <label for="phone" class="form__label">Téléphone</label>
-              <input id="phone" class="form__input" type="tel" name="phone" maxlength="20"
-                     autocomplete="tel" value="<%= formData.phone || '' %>" />
-            </div>
-            <div class="form__group">
-              <label for="subject" class="form__label">Objet <span aria-hidden="true">*</span></label>
-              <input id="subject" class="form__input" type="text" name="subject" required minlength="2" maxlength="120"
-                     value="<%= formData.subject || '' %>" />
-            </div>
+          <div class="form__group">
+            <label for="subject" class="form__label">Objet <span aria-hidden="true">*</span></label>
+            <input id="subject" class="form__input" type="text" name="subject" required minlength="2" maxlength="100"
+                   value="<%= formData.subject || '' %>" />
           </div>
 
           <div class="form__group">
             <label for="message" class="form__label">Votre message <span aria-hidden="true">*</span></label>
-            <textarea id="message" class="form__textarea" name="message" required minlength="10" maxlength="2000"><%= formData.message || '' %></textarea>
+            <textarea id="message" class="form__textarea" name="message" required minlength="10" maxlength="1000"><%= formData.message || '' %></textarea>
           </div>
 
           <label class="form__check">

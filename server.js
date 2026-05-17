@@ -167,16 +167,14 @@ app.post(
   csrfProtection,
   [
     body('website').isEmpty().withMessage('bot'),
-    body('name').trim().isLength({ min: 2, max: 80 }).escape()
-      .withMessage('Nom invalide.'),
-    body('email').trim().isEmail().normalizeEmail()
-      .withMessage('Email invalide.'),
-    body('phone').optional({ checkFalsy: true }).trim()
-      .matches(/^[0-9+\s().-]{6,20}$/).withMessage('Téléphone invalide.'),
-    body('subject').trim().isLength({ min: 2, max: 120 }).escape()
-      .withMessage('Sujet invalide.'),
-    body('message').trim().isLength({ min: 10, max: 2000 }).escape()
-      .withMessage('Message trop court ou trop long.'),
+    body('name').trim().isLength({ min: 2, max: 50 }).escape()
+      .withMessage('Nom invalide (2 à 50 caractères).'),
+    body('email').trim().isEmail().isLength({ max: 100 }).normalizeEmail()
+      .withMessage('Email invalide (max 100 caractères).'),
+    body('subject').trim().isLength({ min: 2, max: 100 }).escape()
+      .withMessage('Sujet invalide (2 à 100 caractères).'),
+    body('message').trim().isLength({ min: 10, max: 1000 }).escape()
+      .withMessage('Message trop court ou trop long (10 à 1000 caractères).'),
     body('consent').equals('on').withMessage('Veuillez accepter le traitement de vos données.')
   ],
   async (req, res) => {
@@ -184,7 +182,6 @@ app.post(
     const formData = {
       name: req.body.name,
       email: req.body.email,
-      phone: req.body.phone,
       subject: req.body.subject,
       message: req.body.message,
       consent: req.body.consent
@@ -221,8 +218,7 @@ app.post(
           subject: `[Contact site] ${formData.subject}`,
           text:
             `Nom: ${formData.name}\n` +
-            `Email: ${formData.email}\n` +
-            `Téléphone: ${formData.phone || '-'}\n\n` +
+            `Email: ${formData.email}\n\n` +
             `${formData.message}`
         });
       } else {
