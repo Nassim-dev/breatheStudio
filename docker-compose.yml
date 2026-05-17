@@ -20,6 +20,7 @@ services:
       - ./views:/app/views
       - ./public:/app/public
       - ./data:/app/data
+      - ./lib:/app/lib
       - ./package.json:/app/package.json
     security_opt:
       - no-new-privileges:true
