@@ -6,7 +6,7 @@
       <span class="brand__tag">Studio</span>
     </a>
 
-    <nav class="nav" id="primary-nav" aria-label="Navigation principale">
+    <nav class="nav nav--desktop" aria-label="Navigation principale">
       <% nav.forEach(function(item) { %>
         <% if (item.href !== '/contact') { %>
           <a href="<%= item.href %>" class="nav__link<%= currentPath === item.href ? ' is-active' : '' %>"><%= item.label %></a>
@@ -16,10 +16,20 @@
       <a href="/contact" class="btn btn--primary">Réserver un cours</a>
     </nav>
 
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Ouvrir le menu">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Ouvrir le menu">
       <span class="nav-toggle__bar"></span>
       <span class="nav-toggle__bar"></span>
       <span class="nav-toggle__bar"></span>
     </button>
   </div>
 </header>
+
+<nav class="nav nav--mobile" id="mobile-nav" aria-label="Navigation mobile" aria-hidden="true">
+  <% nav.forEach(function(item) { %>
+    <% if (item.href !== '/contact') { %>
+      <a href="<%= item.href %>" class="nav__link<%= currentPath === item.href ? ' is-active' : '' %>"><%= item.label %></a>
+    <% } %>
+  <% }); %>
+  <a href="/contact" class="nav__link<%= currentPath === '/contact' ? ' is-active' : '' %>">Contact</a>
+  <a href="/contact" class="btn btn--primary">Réserver un cours</a>
+</nav>

@@ -2,10 +2,11 @@
   'use strict';
 
   const toggle = document.querySelector('.nav-toggle');
-  const nav = document.querySelector('.nav');
+  const nav = document.querySelector('.nav--mobile') || document.querySelector('.nav');
 
   const setNavState = function (open) {
     nav.classList.toggle('is-open', open);
+    nav.setAttribute('aria-hidden', String(!open));
     document.body.classList.toggle('nav-is-open', open);
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
