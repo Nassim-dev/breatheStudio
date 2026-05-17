@@ -123,7 +123,7 @@ app.get('/concept', render('concept', {
 
 app.get('/cours', render('cours', {
   title: 'Les cours de Pilates Reformer — Breathe Studio',
-  description: 'Des cours de Pilates Reformer adaptés à tous les niveaux : Reformer Essentiel, Renforcement, Sculpt, Douceur.'
+  description: 'Des cours de Pilates Reformer adaptés à tous les niveaux : Reformer Essentiel, Renforcement, Sculpt, Douceur...'
 }));
 
 app.get('/studio', render('studio', {

@@ -166,7 +166,7 @@ ul { padding: 0; margin: 0; list-style: none; }
 .nav--desktop {
   display: flex;
   align-items: center;
-  gap: var(--space-6);
+  gap: var(--space-5);
 }
 .nav--mobile {
   display: none;
@@ -781,7 +781,7 @@ ul { padding: 0; margin: 0; list-style: none; }
   .contact-map { min-height: 320px; }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 888px) {
   .nav--desktop { display: none; }
   .nav-toggle { display: block; }
   body.nav-is-open { overflow: hidden; }
