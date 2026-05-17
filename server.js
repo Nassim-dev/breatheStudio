@@ -14,11 +14,15 @@ const { body, validationResult } = require('express-validator');
 const nodemailer = require('nodemailer');
 const fs = require('fs');
 
+const courses = require('./lib/courses');
+const admin = require('./lib/admin');
+
 const app = express();
 
 const faqItems = JSON.parse(
   fs.readFileSync(path.join(__dirname, 'data', 'faq.json'), 'utf8')
 );
+courses.ensureFsLayout();
 const PORT = process.env.PORT || 3001;
 const isProd = process.env.NODE_ENV === 'production';
 const SITE_URL = process.env.SITE_URL || `http://localhost:${PORT}`;
@@ -66,10 +70,10 @@ app.use('/vendor/leaflet', express.static(
 
 const csrfProtection = csrf({
   cookie: {
+    key: '_csrf',
     httpOnly: true,
     sameSite: 'strict',
-    secure: isProd,
-    signed: true
+    secure: isProd
   }
 });
 
@@ -121,10 +125,15 @@ app.get('/concept', render('concept', {
   description: 'Le souffle, le mouvement, l’essentiel. Découvrez le concept de Breathe Studio, un lieu pensé pour ralentir et se recentrer.'
 }));
 
-app.get('/cours', render('cours', {
-  title: 'Les cours de Pilates Reformer — Breathe Studio',
-  description: 'Des cours de Pilates Reformer adaptés à tous les niveaux : Reformer Essentiel, Renforcement, Sculpt, Douceur...'
-}));
+app.get('/cours', (req, res) => {
+  res.render('cours', {
+    title: 'Les cours de Pilates Reformer — Breathe Studio',
+    description: 'Des cours de Pilates Reformer adaptés à tous les niveaux : Reformer Essentiel, Renforcement, Sculpt, Douceur...',
+    ogImage: '/images/og-default.jpg',
+    courses: courses.readAll(),
+    levelLabel: courses.levelLabel
+  });
+});
 
 app.get('/studio', render('studio', {
   title: 'Le studio — Breathe Studio Paris',
@@ -264,6 +273,8 @@ app.get('/sitemap.xml', (req, res) => {
     '\n</urlset>\n';
   res.type('application/xml').send(xml);
 });
+
+admin.mountAdmin(app, csrfProtection);
 
 app.use((req, res) => {
   res.status(404).render('404', {

@@ -29,43 +29,22 @@
           <h2>Trouvez le cours qui vous correspond.</h2>
         </div>
 
-        <div class="grid grid--4">
-          <article class="card">
-            <div class="card__media" style="background-image: linear-gradient(135deg, #c9b89a, #6b4a2e);"></div>
-            <div class="card__body">
-              <h3 class="card__title">Reformer Essentiel</h3>
-              <p class="card__desc">Les bases pour découvrir le Reformer en douceur et progresser.</p>
-              <p class="card__meta">Tous niveaux</p>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card__media" style="background-image: linear-gradient(135deg, #b89a78, #4a3525);"></div>
-            <div class="card__body">
-              <h3 class="card__title">Renforcement</h3>
-              <p class="card__desc">Renforcez l’ensemble du corps, améliorez votre posture et gagnez en tonicité.</p>
-              <p class="card__meta">Intermédiaire</p>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card__media" style="background-image: linear-gradient(135deg, #a8896a, #3a2a1c);"></div>
-            <div class="card__body">
-              <h3 class="card__title">Sculpt</h3>
-              <p class="card__desc">Travail ciblé pour tonifier, sculpter et allonger la silhouette.</p>
-              <p class="card__meta">Intermédiaire / Avancé</p>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card__media" style="background-image: linear-gradient(135deg, #d6c3a8, #8a6f55);"></div>
-            <div class="card__body">
-              <h3 class="card__title">Douceur</h3>
-              <p class="card__desc">Un cours plus lent et profond pour relâcher, respirer et se recentrer.</p>
-              <p class="card__meta">Tous niveaux</p>
-            </div>
-          </article>
-        </div>
+        <% if (!courses.length) { %>
+          <p style="text-align:center; color: var(--color-muted);">Aucun cours pour le moment.</p>
+        <% } else { %>
+          <div class="grid grid--<%= Math.min(courses.length, 4) %>">
+            <% courses.forEach(function (c) { %>
+              <article class="card">
+                <div class="card__media"<% if (c.image) { %> style="background-image: url('<%= c.image %>');"<% } else { %> style="background-image: linear-gradient(135deg, #c9b89a, #6b4a2e);"<% } %>></div>
+                <div class="card__body">
+                  <h3 class="card__title"><%= c.title %></h3>
+                  <p class="card__desc"><%= c.description %></p>
+                  <p class="card__meta"><%= levelLabel(c.level) %></p>
+                </div>
+              </article>
+            <% }); %>
+          </div>
+        <% } %>
 
         <div style="text-align:center; margin-top: var(--space-7);">
           <a href="/contact" class="btn btn--link">Voir tous les cours →</a>

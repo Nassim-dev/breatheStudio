@@ -1,0 +1,34 @@
+[
+  {
+    "id": "reformer-essentiel",
+    "title": "Reformer Essentiel",
+    "description": "Les bases pour découvrir le Reformer en douceur et progresser.",
+    "level": "tous-niveaux",
+    "image": "",
+    "order": 1
+  },
+  {
+    "id": "renforcement",
+    "title": "Renforcement",
+    "description": "Renforcez l'ensemble du corps, améliorez votre posture et gagnez en tonicité.",
+    "level": "intermediaire",
+    "image": "",
+    "order": 2
+  },
+  {
+    "id": "sculpt",
+    "title": "Sculpt",
+    "description": "Travail ciblé pour tonifier, sculpter et allonger la silhouette.",
+    "level": "intermediaire-avance",
+    "image": "",
+    "order": 3
+  },
+  {
+    "id": "douceur",
+    "title": "Douceur",
+    "description": "Un cours plus lent et profond pour relâcher, respirer et se recentrer.",
+    "level": "tous-niveaux",
+    "image": "",
+    "order": 4
+  }
+]

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <%- include('_head') %>
+</head>
+<body class="admin-body">
+  <%- include('_topbar') %>
+
+  <main class="admin-main">
+    <div class="admin-container">
+      <div class="admin-page-head">
+        <div>
+          <h1 class="admin-page-title">Cours</h1>
+          <p class="admin-page-sub">Ajouter, modifier ou supprimer les cours affichés sur le site.</p>
+        </div>
+        <a href="/admin/cours/nouveau" class="btn btn--primary">+ Nouveau cours</a>
+      </div>
+
+      <% if (flash === 'created') { %><div class="admin-flash admin-flash--ok">Cours ajouté.</div><% } %>
+      <% if (flash === 'updated') { %><div class="admin-flash admin-flash--ok">Cours mis à jour.</div><% } %>
+      <% if (flash === 'deleted') { %><div class="admin-flash admin-flash--ok">Cours supprimé.</div><% } %>
+
+      <% if (!courses.length) { %>
+        <div class="admin-empty">
+          <p>Aucun cours pour l'instant.</p>
+          <a href="/admin/cours/nouveau" class="btn btn--ghost">Créer le premier cours</a>
+        </div>
+      <% } else { %>
+        <div class="admin-grid">
+          <% courses.forEach(function (c) { %>
+            <article class="admin-course">
+              <div class="admin-course__media"<% if (c.image) { %> style="background-image: url('<%= c.image %>');"<% } else { %> style="background-image: linear-gradient(135deg, #c9b89a, #6b4a2e);"<% } %>></div>
+              <div class="admin-course__body">
+                <span class="admin-course__level"><%= levelLabel(c.level) %></span>
+                <h2 class="admin-course__title"><%= c.title %></h2>
+                <p class="admin-course__desc"><%= c.description %></p>
+              </div>
+              <div class="admin-course__actions">
+                <a href="/admin/cours/<%= c.id %>/edit" class="btn btn--ghost">Modifier</a>
+                <form method="POST" action="/admin/cours/<%= c.id %>/delete" onsubmit="return confirm('Supprimer le cours « <%= c.title %> » ?');" style="display:inline;">
+                  <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+                  <button type="submit" class="btn btn--danger">Supprimer</button>
+                </form>
+              </div>
+            </article>
+          <% }); %>
+        </div>
+      <% } %>
+    </div>
+  </main>
+
+  <% if (typeof devReload !== 'undefined' && devReload) { %>
+    <script src="//localhost:35729/livereload.js?snipver=1" defer></script>
+  <% } %>
+</body>
+</html>
