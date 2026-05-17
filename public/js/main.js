@@ -4,17 +4,27 @@
   const toggle = document.querySelector('.nav-toggle');
   const nav = document.querySelector('.nav');
 
+  const setNavState = function (open) {
+    nav.classList.toggle('is-open', open);
+    document.body.classList.toggle('nav-is-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+  };
+
   if (toggle && nav) {
     toggle.addEventListener('click', function () {
-      const open = nav.classList.toggle('is-open');
-      toggle.setAttribute('aria-expanded', String(open));
+      setNavState(!nav.classList.contains('is-open'));
     });
 
     nav.querySelectorAll('a').forEach(function (link) {
-      link.addEventListener('click', function () {
-        nav.classList.remove('is-open');
-        toggle.setAttribute('aria-expanded', 'false');
-      });
+      link.addEventListener('click', function () { setNavState(false); });
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('is-open')) {
+        setNavState(false);
+        toggle.focus();
+      }
     });
   }
 
