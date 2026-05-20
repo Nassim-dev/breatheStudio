@@ -2,6 +2,8 @@
 <html lang="fr">
 <head>
   <%- include('partials/head') %>
+  <link rel="preload" href="/images/index/cloud.jpg" as="image">
+  <link rel="preload" href="/images/index/yoga.webp" as="image" type="image/webp">
 </head>
 <body>
   <%- include('partials/header') %>
@@ -37,7 +39,7 @@
             <p>Ici, chaque détail est pensé pour ralentir, se recentrer et retrouver l’essentiel.</p>
             <a href="/concept" class="btn btn--link">En savoir plus →</a>
           </div>
-          <div class="media-block__media" style="background-image: linear-gradient(135deg, #c9b89a, #8a6f55);"></div>
+          <img src="/images/index/yoga.webp" alt="Pratique du Pilates chez Breathe Studio" class="media-block__media" loading="eager" fetchpriority="high" decoding="async">
         </div>
       </div>
     </section>
@@ -100,5 +102,16 @@
   </main>
 
   <%- include('partials/footer') %>
+
+  <script>
+    const header = document.querySelector('.site-header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        header.classList.add('is-scrolled');
+      } else {
+        header.classList.remove('is-scrolled');
+      }
+    });
+  </script>
 </body>
 </html>
