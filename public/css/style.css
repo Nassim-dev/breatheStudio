@@ -175,11 +175,13 @@ ul { padding: 0; margin: 0; list-style: none; }
   display: inline-flex;
   align-items: center;
   position: relative;
-  height: 48px;
+  height: 72px;
+  max-width: 220px;
 }
 .brand--logo .brand__logo {
   height: 100%;
   width: auto;
+  max-width: 100%;
   display: block;
   object-fit: contain;
   transition: opacity var(--transition);
@@ -197,7 +199,7 @@ ul { padding: 0; margin: 0; list-style: none; }
 .is-on-dark .brand--logo .brand__logo--light,
 [data-theme="dark"] .brand--logo .brand__logo--light { opacity: 1; }
 
-.site-footer .brand--logo { height: 56px; }
+.site-footer .brand--logo { height: 80px; max-width: 260px; }
 
 .nav--desktop {
   display: flex;
