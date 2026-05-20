@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Marine — Coach, assise méditative, enroulement du dos (roll-down) -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="m-bg" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#ebe3d4"/>
+      <stop offset="50%" stop-color="#c9b89a"/>
+      <stop offset="100%" stop-color="#6b4a2e"/>
+    </linearGradient>
+    <radialGradient id="m-light" cx="35%" cy="20%" r="60%">
+      <stop offset="0%" stop-color="#fffaf4" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#c9b89a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="400" height="500" fill="url(#m-bg)"/>
+  <rect width="400" height="500" fill="url(#m-light)"/>
+
+  <!-- Soft ambient circles -->
+  <circle cx="200" cy="250" r="180" fill="#d6c3a8" opacity="0.08"/>
+  <circle cx="200" cy="250" r="140" fill="#d6c3a8" opacity="0.07"/>
+
+  <!-- Figure — seated, spine roll-down: rounded back, hands reaching forward to feet -->
+  <g fill="#3a2a1c" opacity="0.85">
+    <!-- Hair (loose/soft) -->
+    <ellipse cx="214" cy="108" rx="30" ry="12" transform="rotate(15,214,108)"/>
+    <path d="M184 110 Q180 130 183 150" stroke="#3a2a1c" stroke-width="12" fill="none" stroke-linecap="round" opacity="0.7"/>
+    <!-- Head — tilted forward (looking at feet) -->
+    <ellipse cx="200" cy="130" rx="28" ry="32" transform="rotate(-15, 200, 130)"/>
+    <!-- Neck -->
+    <path d="M204 160 Q205 170 204 178" stroke="#3a2a1c" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <!-- Torso — deeply rounded forward, C-curve of spine -->
+    <path d="M178 178 Q152 195 148 230 Q146 255 155 270 Q175 285 204 285 Q230 285 248 270 Q256 255 254 230 Q250 200 232 182 Z"/>
+    <!-- Spine curve line (visible on back) -->
+    <path d="M184 182 Q160 205 158 240 Q158 265 178 278" stroke="#5a3a26" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.4"/>
+    <!-- Seated bottom / hips on floor -->
+    <ellipse cx="200" cy="342" rx="38" ry="14"/>
+    <!-- Hips transition -->
+    <path d="M162 285 Q180 320 162 342 Q182 355 200 355 Q218 355 238 342 Q220 320 238 285 Z" opacity="0.7"/>
+    <!-- Left leg extended forward -->
+    <path d="M170 345 Q165 370 160 400 Q156 430 155 465" stroke="#3a2a1c" stroke-width="16" fill="none" stroke-linecap="round"/>
+    <!-- Right leg extended forward -->
+    <path d="M230 345 Q235 370 240 400 Q244 430 245 465" stroke="#3a2a1c" stroke-width="16" fill="none" stroke-linecap="round"/>
+    <!-- Arms reaching forward to feet -->
+    <path d="M178 200 Q168 260 162 310 Q158 345 156 375" stroke="#3a2a1c" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <path d="M222 200 Q232 260 238 310 Q242 345 244 375" stroke="#3a2a1c" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <!-- Hands near feet -->
+    <ellipse cx="156" cy="382" rx="12" ry="9" transform="rotate(-10, 156, 382)"/>
+    <ellipse cx="244" cy="382" rx="12" ry="9" transform="rotate(10, 244, 382)"/>
+    <!-- Feet (pointed toes) -->
+    <ellipse cx="155" cy="470" rx="10" ry="14"/>
+    <ellipse cx="245" cy="470" rx="10" ry="14"/>
+  </g>
+
+  <!-- Bottom -->
+  <rect x="0" y="455" width="400" height="45" fill="#6b4a2e" opacity="0.28"/>
+  <radialGradient id="m-vig" cx="50%" cy="50%" r="70%">
+    <stop offset="50%" stop-color="#c9b89a" stop-opacity="0"/>
+    <stop offset="100%" stop-color="#3a2a1c" stop-opacity="0.3"/>
+  </radialGradient>
+  <rect width="400" height="500" fill="url(#m-vig)"/>
+</svg>

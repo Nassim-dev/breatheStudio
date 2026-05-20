@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Chloé — Coach dynamique, bras grands ouverts, énergie -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="ch-bg" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#c9b89a"/>
+      <stop offset="50%" stop-color="#8a6f55"/>
+      <stop offset="100%" stop-color="#3a2a1c"/>
+    </linearGradient>
+    <radialGradient id="ch-light" cx="50%" cy="5%" r="65%">
+      <stop offset="0%" stop-color="#f0e4ce" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#8a6f55" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="400" height="500" fill="url(#ch-bg)"/>
+  <rect width="400" height="500" fill="url(#ch-light)"/>
+
+  <!-- Dynamic radiating lines (energy) -->
+  <g stroke="#d6c3a8" stroke-width="0.7" opacity="0.2">
+    <line x1="200" y1="180" x2="0" y2="0"/>
+    <line x1="200" y1="180" x2="400" y2="0"/>
+    <line x1="200" y1="180" x2="0" y2="360"/>
+    <line x1="200" y1="180" x2="400" y2="360"/>
+    <line x1="200" y1="180" x2="200" y2="0"/>
+    <line x1="200" y1="180" x2="0" y2="180"/>
+    <line x1="200" y1="180" x2="400" y2="180"/>
+  </g>
+
+  <!-- Figure — standing, arms wide open, slight lunge stance (dynamic) -->
+  <g fill="#3a2a1c" opacity="0.88">
+    <!-- Hair (ponytail high, flowing) -->
+    <circle cx="200" cy="62" r="9"/>
+    <ellipse cx="200" cy="70" rx="18" ry="9"/>
+    <!-- Ponytail flowing right -->
+    <path d="M210 64 Q238 55 250 72 Q240 76 222 72 Q218 68 210 64" fill="#3a2a1c" opacity="0.75"/>
+    <!-- Head — upright, looking forward -->
+    <ellipse cx="200" cy="96" rx="27" ry="32"/>
+    <!-- Neck -->
+    <rect x="192" y="126" width="16" height="22" rx="6"/>
+    <!-- Torso — upright, dynamic -->
+    <path d="M155 150 Q200 143 245 150 L240 275 Q200 282 160 275 Z"/>
+    <!-- Left arm — wide open to left -->
+    <path d="M158 165 Q120 160 84 148 Q58 138 34 128" stroke="#3a2a1c" stroke-width="13" fill="none" stroke-linecap="round"/>
+    <!-- Left hand open -->
+    <ellipse cx="30" cy="126" rx="14" ry="10" transform="rotate(-20,30,126)"/>
+    <!-- Right arm — wide open to right, slightly raised -->
+    <path d="M242 160 Q278 150 314 136 Q340 124 366 112" stroke="#3a2a1c" stroke-width="13" fill="none" stroke-linecap="round"/>
+    <!-- Right hand open -->
+    <ellipse cx="370" cy="110" rx="14" ry="10" transform="rotate(20,370,110)"/>
+    <!-- Hips -->
+    <path d="M160 275 Q200 283 240 275 L246 330 Q200 340 154 330 Z"/>
+    <!-- Left leg — wider stance, slight lunge -->
+    <path d="M168 330 Q158 380 152 430 Q148 460 148 490" stroke="#3a2a1c" stroke-width="17" fill="none" stroke-linecap="round"/>
+    <!-- Right leg — forward slight lunge -->
+    <path d="M232 330 Q244 380 248 430 Q250 460 252 490" stroke="#3a2a1c" stroke-width="17" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- Bottom band -->
+  <rect x="0" y="455" width="400" height="45" fill="#3a2a1c" opacity="0.32"/>
+  <radialGradient id="ch-vig" cx="50%" cy="50%" r="72%">
+    <stop offset="50%" stop-color="#8a6f55" stop-opacity="0"/>
+    <stop offset="100%" stop-color="#3a2a1c" stop-opacity="0.4"/>
+  </radialGradient>
+  <rect width="400" height="500" fill="url(#ch-vig)"/>
+</svg>

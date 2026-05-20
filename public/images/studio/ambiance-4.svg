@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Ambiance 4: Botanical / plant close-up -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="a4-bg" x1="0" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#f3ede1"/>
+      <stop offset="100%" stop-color="#d6c3a8"/>
+    </linearGradient>
+    <radialGradient id="a4-light" cx="40%" cy="10%" r="65%">
+      <stop offset="0%" stop-color="#fffaf4" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#e8dcc8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="400" height="400" fill="url(#a4-bg)"/>
+  <rect width="400" height="400" fill="url(#a4-light)"/>
+
+  <!-- Ceramic pot -->
+  <g transform="translate(200, 400)">
+    <ellipse cx="0" cy="-30" rx="55" ry="12" fill="#c9b89a"/>
+    <path d="M-55 -30 Q-58 -110 -50 -140 L50 -140 Q58 -110 55 -30 Z" fill="#c9b89a"/>
+    <!-- Pot highlight -->
+    <path d="M-40 -130 Q-42 -80 -38 -35" stroke="#e0d2b9" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.6"/>
+    <!-- Pot rim -->
+    <ellipse cx="0" cy="-140" rx="52" ry="10" fill="#d6c3a8"/>
+    <!-- Soil -->
+    <ellipse cx="0" cy="-140" rx="46" ry="8" fill="#8a6f55"/>
+  </g>
+
+  <!-- Plant stems -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Main stem -->
+    <path d="M200 260 Q195 220 190 180 Q188 140 200 100" stroke="#7a6048" stroke-width="4"/>
+    <!-- Branch left -->
+    <path d="M194 185 Q170 165 148 155" stroke="#7a6048" stroke-width="3"/>
+    <!-- Branch right -->
+    <path d="M196 215 Q222 195 245 185" stroke="#7a6048" stroke-width="3"/>
+    <!-- Branch left 2 -->
+    <path d="M197 145 Q172 120 155 110" stroke="#6b5540" stroke-width="2.5"/>
+    <!-- Branch right 2 -->
+    <path d="M200 160 Q228 140 248 128" stroke="#6b5540" stroke-width="2.5"/>
+    <!-- Upper branch -->
+    <path d="M200 110 Q185 90 178 72" stroke="#6b5540" stroke-width="2"/>
+    <path d="M200 110 Q218 88 226 70" stroke="#6b5540" stroke-width="2"/>
+  </g>
+
+  <!-- Leaves — large monstera-style leaves (simplified) -->
+  <!-- Leaf 1 — upper left, large -->
+  <g transform="translate(148, 148)">
+    <path d="M0 0 Q-30 -28 -48 -50 Q-30 -52 -18 -40 Q-24 -28 0 0" fill="#8a6f55" opacity="0.7"/>
+    <path d="M0 0 Q-18 -40 -48 -50 Q-38 -62 -22 -56 Q-10 -44 0 0" fill="#7a6048" opacity="0.65"/>
+    <!-- Leaf veins -->
+    <path d="M-2 -2 Q-25 -28 -46 -50" stroke="#9a7f65" stroke-width="0.8" fill="none" opacity="0.5"/>
+  </g>
+  <!-- Leaf 2 — right middle -->
+  <g transform="translate(244, 182)">
+    <path d="M0 0 Q32 -24 52 -44 Q32 -48 18 -36 Q22 -24 0 0" fill="#8a6f55" opacity="0.7"/>
+    <path d="M0 0 Q20 -36 52 -44 Q44 -56 28 -50 Q14 -40 0 0" fill="#7a6048" opacity="0.6"/>
+    <path d="M2 -2 Q26 -26 50 -44" stroke="#9a7f65" stroke-width="0.8" fill="none" opacity="0.5"/>
+  </g>
+  <!-- Leaf 3 — upper left 2 -->
+  <g transform="translate(156, 106)">
+    <path d="M0 0 Q-28 -22 -44 -42 Q-26 -46 -14 -34 Q-18 -22 0 0" fill="#7a6048" opacity="0.65"/>
+    <path d="M0 0 Q-14 -34 -44 -42 Q-36 -54 -20 -48 Q-8 -38 0 0" fill="#6b5540" opacity="0.6"/>
+  </g>
+  <!-- Leaf 4 — right upper -->
+  <g transform="translate(248, 124)">
+    <path d="M0 0 Q28 -18 46 -38 Q28 -44 16 -32 Q18 -20 0 0" fill="#7a6048" opacity="0.65"/>
+    <path d="M0 0 Q16 -32 46 -38 Q38 -50 22 -44 Q10 -36 0 0" fill="#6b5540" opacity="0.6"/>
+  </g>
+  <!-- Leaf 5 — top, unfurling -->
+  <g transform="translate(178, 70)">
+    <path d="M0 0 Q-10 -24 -18 -44 Q-4 -46 2 -34 Q0 -18 0 0" fill="#8a6f55" opacity="0.55"/>
+  </g>
+  <g transform="translate(226, 68)">
+    <path d="M0 0 Q10 -24 18 -44 Q4 -46 -2 -34 Q0 -18 0 0" fill="#8a6f55" opacity="0.55"/>
+  </g>
+
+  <!-- Warm vignette -->
+  <radialGradient id="a4-vig" cx="50%" cy="50%" r="70%">
+    <stop offset="55%" stop-color="#f3ede1" stop-opacity="0"/>
+    <stop offset="100%" stop-color="#3a2a1c" stop-opacity="0.22"/>
+  </radialGradient>
+  <rect width="400" height="400" fill="url(#a4-vig)"/>
+</svg>

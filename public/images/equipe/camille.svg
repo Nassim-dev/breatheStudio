@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Camille — Coach, arabesque extension sur reformer -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="c-bg" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#d4b896"/>
+      <stop offset="50%" stop-color="#a8896a"/>
+      <stop offset="100%" stop-color="#3a2a1c"/>
+    </linearGradient>
+    <radialGradient id="c-light" cx="55%" cy="10%" r="58%">
+      <stop offset="0%" stop-color="#f7ede0" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#a8896a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="400" height="500" fill="url(#c-bg)"/>
+  <rect width="400" height="500" fill="url(#c-light)"/>
+
+  <!-- Composition circle -->
+  <ellipse cx="200" cy="230" rx="170" ry="190" fill="#b89a78" opacity="0.1"/>
+
+  <!-- Reformer bar — visible as context -->
+  <rect x="40" y="310" width="320" height="8" rx="4" fill="#7a6048" opacity="0.7"/>
+  <rect x="40" y="326" width="320" height="8" rx="4" fill="#6b5540" opacity="0.6"/>
+
+  <!-- Figure — standing arabesque: one leg extended back high, arms forward -->
+  <g fill="#3a2a1c" opacity="0.88">
+    <!-- Hair bun high -->
+    <circle cx="200" cy="62" r="8"/>
+    <ellipse cx="200" cy="72" rx="22" ry="10" transform="rotate(-5,200,72)"/>
+    <!-- Head, slightly forward -->
+    <ellipse cx="196" cy="96" rx="26" ry="30"/>
+    <!-- Neck -->
+    <path d="M193 124 Q198 132 200 140" stroke="#3a2a1c" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <!-- Torso leaning forward at ~30 degrees -->
+    <path d="M168 148 Q200 142 232 150 L226 240 Q200 248 174 240 Z"/>
+    <!-- Arms extending forward (arabesque arms) -->
+    <path d="M172 165 Q144 160 118 158 Q98 156 78 156" stroke="#3a2a1c" stroke-width="11" fill="none" stroke-linecap="round"/>
+    <path d="M228 162 Q258 156 288 154 Q310 153 330 152" stroke="#3a2a1c" stroke-width="11" fill="none" stroke-linecap="round"/>
+    <!-- Hips -->
+    <ellipse cx="200" cy="245" rx="30" ry="16"/>
+    <!-- Standing leg — straight down -->
+    <path d="M192 258 Q188 310 186 375 Q185 420 186 470" stroke="#3a2a1c" stroke-width="17" fill="none" stroke-linecap="round"/>
+    <!-- Extended leg — raised back and up, arabesque -->
+    <path d="M208 252 Q240 232 268 210 Q295 188 318 162" stroke="#3a2a1c" stroke-width="16" fill="none" stroke-linecap="round"/>
+    <!-- Foot of extended leg (pointed) -->
+    <ellipse cx="322" cy="156" rx="14" ry="8" transform="rotate(-30, 322, 156)"/>
+  </g>
+
+  <!-- Bottom -->
+  <rect x="0" y="450" width="400" height="50" fill="#3a2a1c" opacity="0.3"/>
+  <radialGradient id="c-vig" cx="50%" cy="50%" r="70%">
+    <stop offset="50%" stop-color="#a8896a" stop-opacity="0"/>
+    <stop offset="100%" stop-color="#3a2a1c" stop-opacity="0.38"/>
+  </radialGradient>
+  <rect width="400" height="500" fill="url(#c-vig)"/>
+</svg>

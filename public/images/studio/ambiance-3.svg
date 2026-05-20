@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Ambiance 3: Warm material texture / wood floor detail -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="a3-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d6c3a8"/>
+      <stop offset="50%" stop-color="#c4ae90"/>
+      <stop offset="100%" stop-color="#b89a78"/>
+    </linearGradient>
+    <radialGradient id="a3-light" cx="30%" cy="20%" r="65%">
+      <stop offset="0%" stop-color="#f0e4ce" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#c4ae90" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Warm wood-tone base -->
+  <rect width="400" height="400" fill="url(#a3-bg)"/>
+  <rect width="400" height="400" fill="url(#a3-light)"/>
+
+  <!-- Wood floor planks — close-up macro view, angled -->
+  <g transform="rotate(10, 200, 200)">
+    <!-- Plank joints (horizontal lines) -->
+    <g stroke="#a8896a" stroke-width="1.5" opacity="0.4">
+      <line x1="-50" y1="-30" x2="450" y2="-30"/>
+      <line x1="-50" y1="30" x2="450" y2="30"/>
+      <line x1="-50" y1="90" x2="450" y2="90"/>
+      <line x1="-50" y1="150" x2="450" y2="150"/>
+      <line x1="-50" y1="210" x2="450" y2="210"/>
+      <line x1="-50" y1="270" x2="450" y2="270"/>
+      <line x1="-50" y1="330" x2="450" y2="330"/>
+      <line x1="-50" y1="390" x2="450" y2="390"/>
+      <line x1="-50" y1="450" x2="450" y2="450"/>
+    </g>
+    <!-- Plank butt joints (short vertical lines, staggered) -->
+    <g stroke="#a8896a" stroke-width="1.2" opacity="0.3">
+      <line x1="80" y1="-30" x2="80" y2="30"/>
+      <line x1="220" y1="-30" x2="220" y2="30"/>
+      <line x1="350" y1="-30" x2="350" y2="30"/>
+      <line x1="140" y1="30" x2="140" y2="90"/>
+      <line x1="280" y1="30" x2="280" y2="90"/>
+      <line x1="60" y1="90" x2="60" y2="150"/>
+      <line x1="200" y1="90" x2="200" y2="150"/>
+      <line x1="340" y1="90" x2="340" y2="150"/>
+      <line x1="110" y1="150" x2="110" y2="210"/>
+      <line x1="255" y1="150" x2="255" y2="210"/>
+      <line x1="85" y1="210" x2="85" y2="270"/>
+      <line x1="230" y1="210" x2="230" y2="270"/>
+      <line x1="370" y1="210" x2="370" y2="270"/>
+      <line x1="150" y1="270" x2="150" y2="330"/>
+      <line x1="300" y1="270" x2="300" y2="330"/>
+      <line x1="70" y1="330" x2="70" y2="390"/>
+      <line x1="210" y1="330" x2="210" y2="390"/>
+      <line x1="350" y1="330" x2="350" y2="390"/>
+    </g>
+    <!-- Wood grain texture — subtle wavy lines within planks -->
+    <g stroke="#b89a78" stroke-width="0.7" opacity="0.25" fill="none">
+      <path d="M-50 10 Q80 5 200 12 Q320 18 450 8"/>
+      <path d="M-50 50 Q100 44 220 52 Q340 58 450 48"/>
+      <path d="M-50 110 Q70 104 200 112 Q330 118 450 108"/>
+      <path d="M-50 170 Q90 164 210 172 Q340 178 450 168"/>
+      <path d="M-50 230 Q80 224 200 232 Q320 238 450 228"/>
+      <path d="M-50 290 Q100 284 220 292 Q340 298 450 288"/>
+      <path d="M-50 350 Q80 344 200 352 Q320 358 450 348"/>
+    </g>
+  </g>
+
+  <!-- Reformer stand/foot casting shadow on floor -->
+  <ellipse cx="200" cy="360" rx="60" ry="12" fill="#3a2a1c" opacity="0.12"/>
+  <rect x="188" y="295" width="24" height="70" rx="8" fill="#7a6048" opacity="0.9"/>
+  <rect x="178" y="288" width="44" height="14" rx="4" fill="#8a6f55" opacity="0.9"/>
+
+  <!-- Subtle warm vignette -->
+  <radialGradient id="a3-vig" cx="50%" cy="50%" r="70%">
+    <stop offset="55%" stop-color="#d6c3a8" stop-opacity="0"/>
+    <stop offset="100%" stop-color="#3a2a1c" stop-opacity="0.28"/>
+  </radialGradient>
+  <rect width="400" height="400" fill="url(#a3-vig)"/>
+</svg>

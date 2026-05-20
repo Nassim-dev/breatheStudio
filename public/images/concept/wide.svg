@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="cw-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7f2e8"/>
+      <stop offset="50%" stop-color="#e8ddc8"/>
+      <stop offset="100%" stop-color="#c9b89a"/>
+    </linearGradient>
+    <linearGradient id="cw-floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d6c3a8"/>
+      <stop offset="100%" stop-color="#bfac90"/>
+    </linearGradient>
+    <radialGradient id="cw-light" cx="50%" cy="0%" r="75%">
+      <stop offset="0%" stop-color="#fffaf4" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#f3ede1" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cw-vignette" cx="50%" cy="50%" r="70%">
+      <stop offset="60%" stop-color="#ebe3d4" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#4a3525" stop-opacity="0.18"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1600" height="700" fill="url(#cw-bg)"/>
+  <!-- Light from top -->
+  <ellipse cx="800" cy="-80" rx="1100" ry="700" fill="url(#cw-light)"/>
+  <!-- Floor -->
+  <path d="M0 490 L1600 490 L1600 700 L0 700 Z" fill="url(#cw-floor)"/>
+  <line x1="0" y1="490" x2="1600" y2="490" stroke="#c4b094" stroke-width="1.5"/>
+
+  <!-- Floor perspective lines -->
+  <g stroke="#c0af95" stroke-width="0.7" opacity="0.35">
+    <line x1="800" y1="490" x2="0" y2="700"/>
+    <line x1="800" y1="490" x2="267" y2="700"/>
+    <line x1="800" y1="490" x2="534" y2="700"/>
+    <line x1="800" y1="490" x2="1066" y2="700"/>
+    <line x1="800" y1="490" x2="1333" y2="700"/>
+    <line x1="800" y1="490" x2="1600" y2="700"/>
+    <line x1="0" y1="560" x2="1600" y2="560"/>
+    <line x1="0" y1="630" x2="1600" y2="630"/>
+  </g>
+  <!-- Wall vertical lines -->
+  <g stroke="#ddd0b8" stroke-width="0.5" opacity="0.25">
+    <line x1="320" y1="0" x2="320" y2="490"/>
+    <line x1="640" y1="0" x2="640" y2="490"/>
+    <line x1="960" y1="0" x2="960" y2="490"/>
+    <line x1="1280" y1="0" x2="1280" y2="490"/>
+  </g>
+
+  <!-- REFORMER LEFT -->
+  <g transform="translate(100,305)">
+    <ellipse cx="215" cy="200" rx="225" ry="15" fill="#3a2a1c" opacity="0.07"/>
+    <!-- Rails -->
+    <rect x="0" y="105" width="430" height="10" rx="5" fill="#8a6f55"/>
+    <rect x="0" y="130" width="430" height="10" rx="5" fill="#7a6048"/>
+    <!-- Carriage -->
+    <rect x="55" y="68" width="175" height="106" rx="9" fill="#d6c3a8"/>
+    <rect x="57" y="70" width="171" height="102" rx="8" fill="#e2d3bb"/>
+    <!-- Padding line -->
+    <line x1="57" y1="115" x2="228" y2="115" stroke="#c4b094" stroke-width="1" opacity="0.6"/>
+    <!-- Shoulder rests -->
+    <rect x="72" y="52" width="26" height="34" rx="5" fill="#b89a78"/>
+    <rect x="182" y="52" width="26" height="34" rx="5" fill="#b89a78"/>
+    <!-- Springs -->
+    <line x1="230" y1="112" x2="408" y2="112" stroke="#a8896a" stroke-width="2.5" stroke-dasharray="9,6"/>
+    <line x1="230" y1="124" x2="408" y2="124" stroke="#998068" stroke-width="2" stroke-dasharray="9,6" opacity="0.6"/>
+    <!-- Footbar -->
+    <rect x="10" y="84" width="44" height="13" rx="6" fill="#7a6048"/>
+    <!-- Stands -->
+    <rect x="-6" y="98" width="17" height="58" rx="5" fill="#7a6048"/>
+    <rect x="419" y="98" width="17" height="58" rx="5" fill="#6b5540"/>
+  </g>
+
+  <!-- REFORMER CENTER (with person doing Hundred) -->
+  <g transform="translate(572,268)">
+    <ellipse cx="228" cy="222" rx="248" ry="18" fill="#3a2a1c" opacity="0.1"/>
+    <!-- Rails -->
+    <rect x="0" y="120" width="455" height="12" rx="6" fill="#7a6048"/>
+    <rect x="0" y="148" width="455" height="12" rx="6" fill="#6b5540"/>
+    <!-- Carriage -->
+    <rect x="60" y="78" width="190" height="118" rx="10" fill="#d4c0a4"/>
+    <rect x="62" y="80" width="186" height="114" rx="9" fill="#e0d0b6"/>
+    <!-- Padding line -->
+    <line x1="62" y1="132" x2="248" y2="132" stroke="#c2ae94" stroke-width="1.2" opacity="0.6"/>
+    <!-- Shoulder rests -->
+    <rect x="78" y="60" width="30" height="38" rx="5" fill="#b89a78"/>
+    <rect x="202" y="60" width="30" height="38" rx="5" fill="#b89a78"/>
+    <!-- Springs -->
+    <line x1="250" y1="130" x2="433" y2="130" stroke="#a8896a" stroke-width="3" stroke-dasharray="10,7"/>
+    <line x1="250" y1="144" x2="433" y2="144" stroke="#988060" stroke-width="2.5" stroke-dasharray="10,7" opacity="0.65"/>
+    <!-- Footbar -->
+    <rect x="14" y="96" width="46" height="15" rx="7" fill="#7a6048"/>
+    <!-- Stands -->
+    <rect x="-8" y="112" width="20" height="66" rx="7" fill="#7a6048"/>
+    <rect x="443" y="112" width="20" height="66" rx="7" fill="#6b5540"/>
+
+    <!-- PERSON — Lying, arms at sides reaching forward (The Hundred) -->
+    <g fill="#4a3525" opacity="0.9">
+      <!-- Hair bun -->
+      <circle cx="83" cy="56" r="11"/>
+      <!-- Head -->
+      <ellipse cx="83" cy="74" rx="17" ry="20"/>
+      <!-- Neck -->
+      <rect x="77" y="92" width="12" height="14" rx="4"/>
+      <!-- Torso lying on reformer -->
+      <path d="M90 86 Q175 80 262 84 L262 100 Q175 104 90 100 Z"/>
+      <!-- Left arm extending down to foot bar -->
+      <path d="M92 90 Q62 92 38 92" stroke="#4a3525" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <!-- Legs, slightly raised -->
+      <path d="M262 86 Q298 83 322 79" stroke="#4a3525" stroke-width="14" fill="none" stroke-linecap="round"/>
+      <path d="M262 96 Q298 95 322 93" stroke="#4a3525" stroke-width="14" fill="none" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- REFORMER RIGHT -->
+  <g transform="translate(1080,305)">
+    <ellipse cx="215" cy="200" rx="225" ry="15" fill="#3a2a1c" opacity="0.07"/>
+    <!-- Rails -->
+    <rect x="0" y="105" width="430" height="10" rx="5" fill="#8a6f55"/>
+    <rect x="0" y="130" width="430" height="10" rx="5" fill="#7a6048"/>
+    <!-- Carriage -->
+    <rect x="55" y="68" width="175" height="106" rx="9" fill="#d6c3a8"/>
+    <rect x="57" y="70" width="171" height="102" rx="8" fill="#e2d3bb"/>
+    <line x1="57" y1="115" x2="228" y2="115" stroke="#c4b094" stroke-width="1" opacity="0.6"/>
+    <!-- Shoulder rests -->
+    <rect x="72" y="52" width="26" height="34" rx="5" fill="#b89a78"/>
+    <rect x="182" y="52" width="26" height="34" rx="5" fill="#b89a78"/>
+    <!-- Springs -->
+    <line x1="230" y1="112" x2="408" y2="112" stroke="#a8896a" stroke-width="2.5" stroke-dasharray="9,6"/>
+    <line x1="230" y1="124" x2="998068" y2="124" stroke="#998068" stroke-width="2" stroke-dasharray="9,6" opacity="0.6"/>
+    <!-- Footbar -->
+    <rect x="10" y="84" width="44" height="13" rx="6" fill="#7a6048"/>
+    <!-- Stands -->
+    <rect x="-6" y="98" width="17" height="58" rx="5" fill="#7a6048"/>
+    <rect x="419" y="98" width="17" height="58" rx="5" fill="#6b5540"/>
+  </g>
+
+  <!-- Vignette overlay -->
+  <rect width="1600" height="700" fill="url(#cw-vignette)"/>
+</svg>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Ambiance 1: Reformer rail close-up / detail -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="a1-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e8dcc8"/>
+      <stop offset="100%" stop-color="#b89a78"/>
+    </linearGradient>
+    <radialGradient id="a1-light" cx="35%" cy="25%" r="60%">
+      <stop offset="0%" stop-color="#fffaf4" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#e0d2b9" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#a1-bg)"/>
+  <rect width="400" height="400" fill="url(#a1-light)"/>
+
+  <!-- Macro view: reformer rail & spring detail, angled composition -->
+  <g transform="rotate(-8, 200, 200)">
+    <!-- Main rail - thick, warm wood-tone -->
+    <rect x="-20" y="155" width="440" height="20" rx="10" fill="#8a6f55"/>
+    <rect x="-20" y="158" width="440" height="8" rx="4" fill="#9a7f65" opacity="0.5"/>
+    <!-- Second rail -->
+    <rect x="-20" y="225" width="440" height="20" rx="10" fill="#7a6048"/>
+    <rect x="-20" y="228" width="440" height="8" rx="4" fill="#8a7058" opacity="0.5"/>
+
+    <!-- Carriage edge -->
+    <rect x="60" y="120" width="200" height="130" rx="8" fill="#d6c3a8"/>
+    <rect x="62" y="122" width="196" height="126" rx="7" fill="#e6d8c4"/>
+    <!-- Padding texture lines on carriage -->
+    <g stroke="#c8b89a" stroke-width="1" opacity="0.4">
+      <line x1="62" y1="155" x2="258" y2="155"/>
+      <line x1="62" y1="175" x2="258" y2="175"/>
+      <line x1="62" y1="195" x2="258" y2="195"/>
+      <line x1="62" y1="215" x2="258" y2="215"/>
+      <line x1="62" y1="235" x2="258" y2="235"/>
+    </g>
+
+    <!-- Springs visible at right -->
+    <g stroke="#a8896a" stroke-width="3.5" stroke-dasharray="10,7" stroke-linecap="round">
+      <line x1="260" y1="162" x2="400" y2="162"/>
+      <line x1="260" y1="175" x2="400" y2="175"/>
+      <line x1="260" y1="188" x2="400" y2="188"/>
+      <line x1="260" y1="218" x2="400" y2="218"/>
+      <line x1="260" y1="231" x2="400" y2="231"/>
+    </g>
+
+    <!-- Shoulder rest detail (left, close-up) -->
+    <rect x="68" y="100" width="30" height="36" rx="5" fill="#b89a78"/>
+    <rect x="148" y="100" width="30" height="36" rx="5" fill="#b89a78"/>
+    <!-- Stitching detail on shoulder rest -->
+    <line x1="71" y1="108" x2="95" y2="108" stroke="#a8896a" stroke-width="0.8" stroke-dasharray="3,3" opacity="0.7"/>
+    <line x1="71" y1="118" x2="95" y2="118" stroke="#a8896a" stroke-width="0.8" stroke-dasharray="3,3" opacity="0.7"/>
+  </g>
+
+  <!-- Subtle vignette -->
+  <radialGradient id="a1-vig" cx="50%" cy="50%" r="70%">
+    <stop offset="55%" stop-color="#ebe3d4" stop-opacity="0"/>
+    <stop offset="100%" stop-color="#3a2a1c" stop-opacity="0.3"/>
+  </radialGradient>
+  <rect width="400" height="400" fill="url(#a1-vig)"/>
+</svg>

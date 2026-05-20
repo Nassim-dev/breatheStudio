@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Equipe hero: instructor guiding a student on reformer -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="eh-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f3ede1"/>
+      <stop offset="60%" stop-color="#e0d2b9"/>
+      <stop offset="100%" stop-color="#c9b89a"/>
+    </linearGradient>
+    <linearGradient id="eh-floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d0bc9e"/>
+      <stop offset="100%" stop-color="#bfac8a"/>
+    </linearGradient>
+    <radialGradient id="eh-light" cx="40%" cy="0%" r="65%">
+      <stop offset="0%" stop-color="#fffaf4" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#ebe3d4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="eh-vignette" cx="50%" cy="50%" r="72%">
+      <stop offset="55%" stop-color="#ebe3d4" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#2e1e10" stop-opacity="0.28"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#eh-bg)"/>
+  <rect width="800" height="600" fill="url(#eh-light)"/>
+
+  <!-- Floor -->
+  <path d="M0 420 L800 420 L800 600 L0 600 Z" fill="url(#eh-floor)"/>
+  <line x1="0" y1="420" x2="800" y2="420" stroke="#bfac90" stroke-width="1.5"/>
+  <g stroke="#b0a080" stroke-width="0.7" opacity="0.3">
+    <line x1="0" y1="460" x2="800" y2="460"/>
+    <line x1="0" y1="500" x2="800" y2="500"/>
+    <line x1="0" y1="540" x2="800" y2="540"/>
+  </g>
+
+  <!-- REFORMER -->
+  <g transform="translate(60, 265)">
+    <ellipse cx="340" cy="175" rx="350" ry="16" fill="#3a2a1c" opacity="0.09"/>
+    <!-- Rails -->
+    <rect x="0" y="95" width="680" height="12" rx="6" fill="#7a6048"/>
+    <rect x="0" y="123" width="680" height="12" rx="6" fill="#6b5540"/>
+    <!-- Carriage -->
+    <rect x="180" y="56" width="210" height="120" rx="10" fill="#d6c3a8"/>
+    <rect x="182" y="58" width="206" height="116" rx="9" fill="#e4d5be"/>
+    <line x1="182" y1="100" x2="388" y2="100" stroke="#c4b094" stroke-width="1.2" opacity="0.45"/>
+    <!-- Shoulder rests -->
+    <rect x="196" y="38" width="30" height="38" rx="6" fill="#b89a78"/>
+    <rect x="336" y="38" width="30" height="38" rx="6" fill="#b89a78"/>
+    <!-- Springs -->
+    <line x1="390" y1="102" x2="655" y2="102" stroke="#a8896a" stroke-width="3" stroke-dasharray="11,7"/>
+    <line x1="390" y1="116" x2="655" y2="116" stroke="#988068" stroke-width="2.5" stroke-dasharray="11,7" opacity="0.6"/>
+    <!-- Footbar -->
+    <rect x="10" y="70" width="55" height="15" rx="7" fill="#7a6048"/>
+    <!-- Stands -->
+    <rect x="-8" y="86" width="20" height="62" rx="6" fill="#7a6048"/>
+    <rect x="668" y="86" width="20" height="62" rx="6" fill="#6b5540"/>
+
+    <!-- STUDENT on reformer — lying, arms overhead holding straps -->
+    <g fill="#4a3525" opacity="0.85">
+      <!-- Hair loose spread -->
+      <ellipse cx="208" cy="36" rx="22" ry="10" transform="rotate(-8,208,36)"/>
+      <!-- Head -->
+      <ellipse cx="210" cy="52" rx="20" ry="23"/>
+      <!-- Neck + torso (lying) -->
+      <path d="M218 72 Q290 66 380 70 L380 90 Q290 94 218 90 Z"/>
+      <!-- Legs -->
+      <path d="M380 74 Q420 70 455 66" stroke="#4a3525" stroke-width="14" fill="none" stroke-linecap="round"/>
+      <path d="M380 86 Q420 84 455 82" stroke="#4a3525" stroke-width="14" fill="none" stroke-linecap="round"/>
+      <!-- Arms overhead holding loops -->
+      <path d="M213 78 Q195 72 175 62 Q158 52 145 44" stroke="#4a3525" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <path d="M213 84 Q197 80 178 72 Q160 62 148 54" stroke="#4a3525" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <!-- Strap loops -->
+      <circle cx="143" cy="42" r="6" fill="none" stroke="#4a3525" stroke-width="3"/>
+      <circle cx="146" cy="52" r="6" fill="none" stroke="#4a3525" stroke-width="3"/>
+    </g>
+  </g>
+
+  <!-- INSTRUCTOR standing beside reformer (right side) -->
+  <g transform="translate(508, 120)" fill="#3a2a1c" opacity="0.88">
+    <!-- Hair bun -->
+    <circle cx="88" cy="36" r="10"/>
+    <ellipse cx="85" cy="44" rx="19" ry="9"/>
+    <!-- Head -->
+    <ellipse cx="84" cy="66" rx="24" ry="28"/>
+    <!-- Neck -->
+    <rect x="77" y="92" width="14" height="20" rx="5"/>
+    <!-- Torso — leaning slightly forward -->
+    <path d="M56 114 Q86 108 116 115 L112 225 Q86 232 60 225 Z"/>
+    <!-- Left arm — reaching out to touch/guide student's leg -->
+    <path d="M60 130 Q40 148 24 168 Q12 184 4 200" stroke="#3a2a1c" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <!-- Hand on student -->
+    <ellipse cx="2" cy="204" rx="12" ry="9" transform="rotate(-15, 2, 204)"/>
+    <!-- Right arm — resting naturally, hand on hip -->
+    <path d="M112 125 Q128 140 132 162 Q134 178 130 192" stroke="#3a2a1c" stroke-width="11" fill="none" stroke-linecap="round"/>
+    <ellipse cx="128" cy="196" rx="11" ry="8" transform="rotate(10, 128, 196)"/>
+    <!-- Legs standing straight -->
+    <path d="M68 225 Q65 280 63 340 Q62 380 62 420" stroke="#3a2a1c" stroke-width="16" fill="none" stroke-linecap="round"/>
+    <path d="M104 225 Q108 280 110 340 Q112 380 112 420" stroke="#3a2a1c" stroke-width="16" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <rect width="800" height="600" fill="url(#eh-vignette)"/>
+</svg>
