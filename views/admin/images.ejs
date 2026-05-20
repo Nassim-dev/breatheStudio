@@ -25,15 +25,23 @@
           <div class="admin-images-grid">
             <% group.items.forEach(function (slot) { %>
               <article class="admin-image-slot" id="slot-<%= slot.id %>">
+                <% const fit = slot.ratio === 'auto' ? 'contain' : 'cover'; %>
+                <% const ratioCss = slot.ratio === 'auto' ? '16/9' : slot.ratio; %>
                 <div class="admin-image-slot__preview"
-                     style="aspect-ratio: <%= slot.ratio %>; <% if (images[slot.id]) { %>background-image: url('<%= images[slot.id] %>'); background-size: cover; background-position: center;<% } else { %>background-image: <%= slot.fallback %>;<% } %>">
+                     style="aspect-ratio: <%= ratioCss %>; <% if (images[slot.id]) { %>background-image: url('<%= images[slot.id] %>'); background-size: <%= fit %>; background-position: center; background-repeat: no-repeat;<% } else if (slot.fallback && slot.fallback !== 'none') { %>background-image: <%= slot.fallback %>;<% } %>">
                   <% if (!images[slot.id]) { %>
                     <span class="admin-image-slot__placeholder">Aucune image</span>
                   <% } %>
                 </div>
                 <div class="admin-image-slot__body">
                   <h3 class="admin-image-slot__label"><%= slot.label %></h3>
-                  <p class="admin-image-slot__meta">Ratio conseillé : <%= slot.ratio %></p>
+                  <p class="admin-image-slot__meta">
+                    <% if (slot.ratio === 'auto') { %>
+                      PNG transparent recommandé
+                    <% } else { %>
+                      Ratio conseillé : <%= slot.ratio %>
+                    <% } %>
+                  </p>
 
                   <% if (errorSlot === slot.id && errorMsg) { %>
                     <div class="admin-image-slot__error"><%= errorMsg %></div>

@@ -1,8 +1,13 @@
 <header class="admin-topbar">
   <div class="admin-topbar__inner">
-    <a href="/admin" class="admin-brand">
-      <span class="admin-brand__name">Breathe</span>
-      <span class="admin-brand__tag">Admin</span>
+    <a href="/admin" class="admin-brand<%= imgUrl('brand.logo-dark') ? ' admin-brand--logo' : '' %>" aria-label="Breathe Studio — admin">
+      <% if (imgUrl('brand.logo-dark')) { %>
+        <img src="<%= imgUrl('brand.logo-dark') %>" alt="Breathe Studio" class="admin-brand__logo" />
+        <span class="admin-brand__tag">Admin</span>
+      <% } else { %>
+        <span class="admin-brand__name">Breathe</span>
+        <span class="admin-brand__tag">Admin</span>
+      <% } %>
     </a>
     <nav class="admin-nav">
       <a href="/admin">Cours</a>

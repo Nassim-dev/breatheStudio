@@ -52,6 +52,23 @@
 }
 .admin-brand--center { text-align: center; }
 
+.admin-brand--logo {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-3);
+}
+.admin-brand--logo.admin-brand--center {
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.admin-brand__logo {
+  height: 40px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+.admin-brand--center .admin-brand__logo { height: 56px; margin: 0 auto; }
+
 .admin-nav {
   display: flex;
   align-items: center;

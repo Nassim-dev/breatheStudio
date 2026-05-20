@@ -107,6 +107,7 @@ app.use((req, res, next) => {
   const imgs = pageImages.readAll();
   res.locals.pageImages = imgs;
   res.locals.bgImg = (slot) => pageImages.bgStyle(imgs, slot);
+  res.locals.imgUrl = (slot) => pageImages.urlOf(imgs, slot);
   next();
 });
 

@@ -5,9 +5,14 @@
 </head>
 <body class="admin-body admin-body--centered">
   <main class="admin-login">
-    <a href="/" class="admin-brand admin-brand--center">
-      <span class="admin-brand__name">Breathe</span>
-      <span class="admin-brand__tag">Admin</span>
+    <a href="/" class="admin-brand admin-brand--center<%= imgUrl('brand.logo-dark') ? ' admin-brand--logo' : '' %>" aria-label="Breathe Studio — admin">
+      <% if (imgUrl('brand.logo-dark')) { %>
+        <img src="<%= imgUrl('brand.logo-dark') %>" alt="Breathe Studio" class="admin-brand__logo" />
+        <span class="admin-brand__tag">Admin</span>
+      <% } else { %>
+        <span class="admin-brand__name">Breathe</span>
+        <span class="admin-brand__tag">Admin</span>
+      <% } %>
     </a>
     <h1 class="admin-login__title">Connexion</h1>
     <p class="admin-login__sub">Espace réservé à l'équipe Breathe Studio.</p>
