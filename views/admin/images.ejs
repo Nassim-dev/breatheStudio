@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <%- include('_head') %>
+</head>
+<body class="admin-body">
+  <%- include('_topbar') %>
+
+  <main class="admin-main">
+    <div class="admin-container">
+      <div class="admin-page-head">
+        <div>
+          <h1 class="admin-page-title">Images des pages</h1>
+          <p class="admin-page-sub">Téléversez une image pour chaque emplacement du site. JPG, PNG ou WEBP, 5 Mo max.</p>
+        </div>
+      </div>
+
+      <% if (flash === 'saved') { %><div class="admin-flash admin-flash--ok">Image enregistrée.</div><% } %>
+      <% if (flash === 'removed') { %><div class="admin-flash admin-flash--ok">Image retirée.</div><% } %>
+      <% if (flash === 'error') { %><div class="admin-error">Une erreur est survenue lors de l'upload.</div><% } %>
+
+      <% groups.forEach(function (group) { %>
+        <section class="admin-images-group">
+          <h2 class="admin-images-group__title"><%= group.page %></h2>
+          <div class="admin-images-grid">
+            <% group.items.forEach(function (slot) { %>
+              <article class="admin-image-slot" id="slot-<%= slot.id %>">
+                <div class="admin-image-slot__preview"
+                     style="aspect-ratio: <%= slot.ratio %>; <% if (images[slot.id]) { %>background-image: url('<%= images[slot.id] %>'); background-size: cover; background-position: center;<% } else { %>background-image: <%= slot.fallback %>;<% } %>">
+                  <% if (!images[slot.id]) { %>
+                    <span class="admin-image-slot__placeholder">Aucune image</span>
+                  <% } %>
+                </div>
+                <div class="admin-image-slot__body">
+                  <h3 class="admin-image-slot__label"><%= slot.label %></h3>
+                  <p class="admin-image-slot__meta">Ratio conseillé : <%= slot.ratio %></p>
+
+                  <% if (errorSlot === slot.id && errorMsg) { %>
+                    <div class="admin-image-slot__error"><%= errorMsg %></div>
+                  <% } %>
+
+                  <form method="POST"
+                        action="/admin/images/<%= slot.id %>"
+                        class="admin-image-slot__form"
+                        enctype="multipart/form-data">
+                    <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+                    <label class="admin-image-slot__file">
+                      <span class="admin-image-slot__file-label">Choisir une image</span>
+                      <input type="file"
+                             name="image"
+                             accept="image/jpeg,image/png,image/webp"
+                             required
+                             onchange="this.form.querySelector('[data-upload-btn]').removeAttribute('disabled'); this.parentNode.nextElementSibling.textContent = this.files[0] ? this.files[0].name : '';" />
+                    </label>
+                    <span class="admin-image-slot__filename"></span>
+                    <div class="admin-image-slot__actions">
+                      <button type="submit" class="btn btn--primary" data-upload-btn disabled>
+                        <%= images[slot.id] ? 'Remplacer' : 'Téléverser' %>
+                      </button>
+                    </div>
+                  </form>
+                  <% if (images[slot.id]) { %>
+                    <form method="POST"
+                          action="/admin/images/<%= slot.id %>/delete"
+                          onsubmit="return confirm('Supprimer l\'image de cet emplacement ?');"
+                          class="admin-image-slot__delete">
+                      <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+                      <button type="submit" class="btn btn--danger">Supprimer</button>
+                    </form>
+                  <% } %>
+                </div>
+              </article>
+            <% }); %>
+          </div>
+        </section>
+      <% }); %>
+    </div>
+  </main>
+
+  <% if (typeof devReload !== 'undefined' && devReload) { %>
+    <script src="//localhost:35729/livereload.js?snipver=1" defer></script>
+  <% } %>
+</body>
+</html>
