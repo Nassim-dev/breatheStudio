@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <%- include('_head') %>
+</head>
+<body class="admin-body">
+  <%- include('_topbar') %>
+
+  <main class="admin-main">
+    <div class="admin-container admin-container--narrow">
+      <a href="/admin" class="admin-back">← Retour aux cours</a>
+      <h1 class="admin-page-title">
+        <%= mode === 'create' ? 'Nouveau cours' : 'Modifier le cours' %>
+      </h1>
+
+      <% if (errors && errors.length) { %>
+        <div class="admin-error">
+          <strong>Merci de corriger :</strong>
+          <ul style="margin: var(--space-2) 0 0; padding-left: var(--space-4);">
+            <% errors.forEach(function (e) { %><li><%= e.msg %></li><% }); %>
+          </ul>
+        </div>
+      <% } %>
+
+      <form method="POST"
+            action="<%= mode === 'create' ? '/admin/cours' : '/admin/cours/' + course.id %>"
+            class="admin-form"
+            enctype="multipart/form-data">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+
+        <div class="admin-form__group">
+          <label for="title" class="admin-form__label">Titre <span aria-hidden="true">*</span></label>
+          <input id="title" name="title" type="text" required minlength="2" maxlength="80"
+                 class="admin-form__input" value="<%= course.title %>" />
+        </div>
+
+        <div class="admin-form__group">
+          <label for="description" class="admin-form__label">Description <span aria-hidden="true">*</span></label>
+          <textarea id="description" name="description" required minlength="5" maxlength="400"
+                    class="admin-form__textarea" rows="4"><%= course.description %></textarea>
+          <small class="admin-form__hint">Phrase courte affichée sur la carte du cours (max 400 caractères).</small>
+        </div>
+
+        <div class="admin-form__group">
+          <label for="level" class="admin-form__label">Niveau <span aria-hidden="true">*</span></label>
+          <select id="level" name="level" class="admin-form__input" required>
+            <% levels.forEach(function (l) { %>
+              <option value="<%= l.value %>"<%= l.value === course.level ? ' selected' : '' %>><%= l.label %></option>
+            <% }); %>
+          </select>
+        </div>
+
+        <div class="admin-form__group">
+          <label for="image" class="admin-form__label">Image</label>
+          <% if (course.image) { %>
+            <div class="admin-image-preview">
+              <img src="<%= course.image %>" alt="" />
+              <label class="admin-image-remove">
+                <input type="checkbox" name="remove_image" value="1" />
+                Supprimer l'image actuelle
+              </label>
+            </div>
+          <% } %>
+          <input id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp"
+                 class="admin-form__input" />
+          <small class="admin-form__hint">JPG, PNG ou WEBP. 5 Mo max.<%= course.image ? ' Téléverser une nouvelle image remplacera l\'actuelle.' : '' %></small>
+        </div>
+
+        <div class="admin-form__actions">
+          <button type="submit" class="btn btn--primary">
+            <%= mode === 'create' ? 'Créer le cours' : 'Enregistrer' %>
+          </button>
+          <a href="/admin" class="btn btn--ghost">Annuler</a>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <% if (typeof devReload !== 'undefined' && devReload) { %>
+    <script src="//localhost:35729/livereload.js?snipver=1" defer></script>
+  <% } %>
+</body>
+</html>

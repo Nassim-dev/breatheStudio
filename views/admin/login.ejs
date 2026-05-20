@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <%- include('_head') %>
+</head>
+<body class="admin-body admin-body--centered">
+  <main class="admin-login">
+    <a href="/" class="admin-brand admin-brand--center">
+      <span class="admin-brand__name">Breathe</span>
+      <span class="admin-brand__tag">Admin</span>
+    </a>
+    <h1 class="admin-login__title">Connexion</h1>
+    <p class="admin-login__sub">Espace réservé à l'équipe Breathe Studio.</p>
+
+    <% if (error) { %>
+      <div class="admin-error"><%= error %></div>
+    <% } %>
+
+    <form method="POST" action="/admin/login" class="admin-form" autocomplete="off">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+      <div class="admin-form__group">
+        <label for="password" class="admin-form__label">Mot de passe</label>
+        <input id="password" type="password" name="password" class="admin-form__input"
+               required autofocus autocomplete="current-password" />
+      </div>
+      <button type="submit" class="btn btn--primary" style="width:100%;">Se connecter</button>
+    </form>
+
+    <a href="/" class="admin-back">← Retour au site</a>
+  </main>
+
+  <% if (typeof devReload !== 'undefined' && devReload) { %>
+    <script src="//localhost:35729/livereload.js?snipver=1" defer></script>
+  <% } %>
+</body>
+</html>

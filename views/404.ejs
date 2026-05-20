@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <%- include('partials/head') %>
+</head>
+<body>
+  <%- include('partials/header') %>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="hero__content">
+        <h1 class="hero__title" style="font-size: clamp(4rem, 12vw, 8rem);">404</h1>
+        <p class="hero__tagline">Cette page semble s’être envolée avec le souffle.</p>
+        <div class="hero__cta">
+          <a href="/" class="btn btn--primary">Retour à l’accueil</a>
+          <a href="/contact" class="btn btn--ghost">Nous contacter</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <%- include('partials/footer') %>
+</body>
+</html>

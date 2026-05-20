@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <%- include('partials/head') %>
+</head>
+<body>
+  <%- include('partials/header') %>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <div class="grid grid--split">
+          <div>
+            <span class="eyebrow">Les cours</span>
+            <h1 class="page-hero__title">Des cours pensés pour vous.</h1>
+            <hr class="divider" />
+            <p>Des cours de Pilates Reformer adaptés à tous les niveaux, pour renforcer, tonifier et retrouver équilibre et énergie.</p>
+            <a href="/contact" class="btn btn--link">Voir le planning →</a>
+          </div>
+          <div class="media-block__media" style="background-image: linear-gradient(135deg, #d6c3a8, #8a6f55);"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--soft">
+      <div class="container">
+        <div style="text-align:center; margin-bottom: var(--space-7);">
+          <span class="eyebrow">Nos cours de Pilates Reformer</span>
+          <h2>Trouvez le cours qui vous correspond.</h2>
+        </div>
+
+        <% if (!courses.length) { %>
+          <p style="text-align:center; color: var(--color-muted);">Aucun cours pour le moment.</p>
+        <% } else { %>
+          <div class="grid grid--<%= Math.min(courses.length, 4) %>">
+            <% courses.forEach(function (c) { %>
+              <article class="card">
+                <div class="card__media"<% if (c.image) { %> style="background-image: url('<%= c.image %>');"<% } else { %> style="background-image: linear-gradient(135deg, #c9b89a, #6b4a2e);"<% } %>></div>
+                <div class="card__body">
+                  <h3 class="card__title"><%= c.title %></h3>
+                  <p class="card__desc"><%= c.description %></p>
+                  <p class="card__meta"><%= levelLabel(c.level) %></p>
+                </div>
+              </article>
+            <% }); %>
+          </div>
+        <% } %>
+
+        <div style="text-align:center; margin-top: var(--space-7);">
+          <a href="/contact" class="btn btn--link">Voir tous les cours →</a>
+        </div>
+      </div>
+    </section>
+
+    <%- include('partials/cta') %>
+  </main>
+
+  <%- include('partials/footer') %>
+</body>
+</html>

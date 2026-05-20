@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <%- include('partials/head') %>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": <%- JSON.stringify(faqItems.map(function (i) {
+      return {
+        '@type': 'Question',
+        name: i.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: Array.isArray(i.answer) ? i.answer.join(' ') : i.answer
+        }
+      };
+    })) %>
+  }
+  </script>
+</head>
+<body>
+  <%- include('partials/header') %>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <div class="grid grid--split">
+          <div>
+            <span class="eyebrow">FAQ</span>
+            <h1 class="page-hero__title">Questions<br />fréquentes.</h1>
+            <hr class="divider" />
+            <p>Retrouvez ici les réponses aux questions que vous nous posez le plus souvent.</p>
+          </div>
+          <div class="media-block__media" style="background-image: linear-gradient(135deg, #d6c3a8, #8a6f55);"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--soft">
+      <div class="container container--narrow">
+        <% faqItems.forEach(function (item, idx) { %>
+          <details class="faq-item"<%= idx === 0 ? ' open' : '' %>>
+            <summary><%= item.question %></summary>
+            <% (Array.isArray(item.answer) ? item.answer : [item.answer]).forEach(function (p) { %>
+              <p><%= p %></p>
+            <% }); %>
+          </details>
+        <% }); %>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid grid--split">
+          <div>
+            <h2>Une autre question ?</h2>
+            <hr class="divider" />
+            <p>Notre équipe est à votre écoute et vous répond avec plaisir.</p>
+            <a href="/contact" class="btn btn--link">Nous contacter →</a>
+          </div>
+          <div class="media-block__media" style="background-image: linear-gradient(135deg, #c9b89a, #6b4a2e);"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <%- include('partials/footer') %>
+</body>
+</html>

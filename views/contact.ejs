@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <%- include('partials/head') %>
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css" />
+</head>
+<body>
+  <%- include('partials/header') %>
+
+  <main id="main">
+    <section class="page-hero" style="padding-bottom: var(--space-7);">
+      <div class="container">
+        <div class="grid grid--split">
+          <div>
+            <span class="eyebrow">Contact</span>
+            <h1 class="page-hero__title">Nous sommes là<br />pour vous.</h1>
+            <hr class="divider" />
+            <p>Entre rive droite et rive gauche, Breathe Studio a été imaginé comme une parenthèse calme au cœur du rythme parisien.</p>
+            <p>Une question, une demande particulière ou envie d’en savoir plus sur nos cours ? Notre équipe vous répond avec plaisir.</p>
+          </div>
+          <div class="media-block__media" style="aspect-ratio: 4/3; background-image: linear-gradient(135deg, #d6c3a8, #6b4a2e);"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="contact-grid">
+
+          <div class="contact-infos">
+            <div class="contact-info-row">
+              <span class="contact-info-row__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M12 22s8-8 8-13a8 8 0 10-16 0c0 5 8 13 8 13z" stroke-linejoin="round"/>
+                  <circle cx="12" cy="9" r="3"/>
+                </svg>
+              </span>
+              <div>
+                <h4 class="contact-info-row__title">Adresse</h4>
+                <p>Breathe Studio Paris<br />21 Boulevard Henri IV<br />75004 Paris</p>
+              </div>
+            </div>
+
+            <div class="contact-info-row">
+              <span class="contact-info-row__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <circle cx="12" cy="12" r="10"/>
+                  <text x="12" y="16" text-anchor="middle" font-size="11" font-family="serif" fill="currentColor" stroke="none">M</text>
+                </svg>
+              </span>
+              <div>
+                <h4 class="contact-info-row__title">Accès</h4>
+                <p>Bastille (lignes 1, 5, 8)<br />Sully–Morland (ligne 7)</p>
+              </div>
+            </div>
+
+            <div class="contact-info-row">
+              <span class="contact-info-row__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <circle cx="12" cy="12" r="10"/>
+                  <path d="M12 7v5l3 2" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <div>
+                <h4 class="contact-info-row__title">Horaires d’ouverture</h4>
+                <p>Lundi – Vendredi : 7h00 – 21h00<br />Samedi – Dimanche : 9h00 – 18h00</p>
+              </div>
+            </div>
+
+            <div class="contact-info-row">
+              <span class="contact-info-row__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <rect x="3" y="5" width="18" height="14" rx="2"/>
+                  <path d="M3 7l9 6 9-6" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <div>
+                <h4 class="contact-info-row__title">Contact</h4>
+                <p><a href="mailto:contact.breathestudio@gmail.com">contact.breathestudio@gmail.com</a></p>
+              </div>
+            </div>
+
+            <div class="contact-info-row">
+              <span class="contact-info-row__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <rect x="3" y="3" width="18" height="18" rx="5"/>
+                  <circle cx="12" cy="12" r="4"/>
+                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>
+                </svg>
+              </span>
+              <div>
+                <h4 class="contact-info-row__title">Instagram</h4>
+                <p><a href="https://instagram.com/breathe.studioparis" rel="noopener" target="_blank">@breathe.studioparis</a></p>
+              </div>
+            </div>
+          </div>
+
+          <div id="contact-map" class="contact-map" role="region" aria-label="Carte du studio Breathe à Paris"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--soft">
+      <div class="container container--narrow">
+        <div style="text-align:center; margin-bottom: var(--space-6);">
+          <span class="eyebrow">Envoyez-nous un message</span>
+          <h2>Une question ? Une réservation ?</h2>
+        </div>
+
+        <% if (success) { %>
+          <div class="form__success">
+            <strong>Merci !</strong> Votre message a bien été envoyé. Nous reviendrons vers vous rapidement.
+          </div>
+        <% } %>
+
+        <% if (errors && errors.length) { %>
+          <div class="form__error">
+            <strong>Merci de corriger les points suivants :</strong>
+            <ul style="margin: var(--space-2) 0 0; padding-left: var(--space-4);">
+              <% errors.forEach(function(e) { %><li><%= e.msg %></li><% }); %>
+            </ul>
+          </div>
+        <% } %>
+
+        <form class="form" method="POST" action="/contact" novalidate autocomplete="on">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+
+          <div class="form__hp" aria-hidden="true">
+            <label for="website">Ne pas remplir</label>
+            <input id="website" type="text" name="website" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="form__row">
+            <div class="form__group">
+              <label for="name" class="form__label">Prénom et nom <span aria-hidden="true">*</span></label>
+              <input id="name" class="form__input" type="text" name="name" required minlength="2" maxlength="50"
+                     autocomplete="name" value="<%= formData.name || '' %>" />
+            </div>
+            <div class="form__group">
+              <label for="email" class="form__label">E-mail <span aria-hidden="true">*</span></label>
+              <input id="email" class="form__input" type="email" name="email" required maxlength="100"
+                     autocomplete="email" value="<%= formData.email || '' %>" />
+            </div>
+          </div>
+
+          <div class="form__group">
+            <label for="subject" class="form__label">Objet <span aria-hidden="true">*</span></label>
+            <input id="subject" class="form__input" type="text" name="subject" required minlength="2" maxlength="100"
+                   value="<%= formData.subject || '' %>" />
+          </div>
+
+          <div class="form__group">
+            <label for="message" class="form__label">Votre message <span aria-hidden="true">*</span></label>
+            <textarea id="message" class="form__textarea" name="message" required minlength="10" maxlength="1000"><%= formData.message || '' %></textarea>
+          </div>
+
+          <label class="form__check">
+            <input type="checkbox" name="consent" required <%= formData.consent ? 'checked' : '' %> />
+            <span>J’accepte que mes données soient utilisées pour répondre à ma demande. Elles ne seront ni partagées ni revendues. <a href="/politique-confidentialite">En savoir plus</a>.</span>
+          </label>
+
+          <div style="text-align:center;">
+            <button type="submit" class="btn btn--primary">Envoyer</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <%- include('partials/cta') %>
+  </main>
+
+  <%- include('partials/footer') %>
+
+  <script src="/vendor/leaflet/leaflet.js" defer></script>
+  <script src="/js/contact-map.js" defer></script>
+</body>
+</html>

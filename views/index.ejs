@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <%- include('partials/head') %>
+  <link rel="preload" href="/images/index/cloud.jpg" as="image">
+  <link rel="preload" href="/images/index/yoga.webp" as="image" type="image/webp">
+</head>
+<body>
+  <%- include('partials/header') %>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="hero__content">
+        <h1 class="hero__title">Breathe</h1>
+        <p class="hero__sub">Studio</p>
+        <p class="hero__lead">Pilates Reformer</p>
+        <p class="hero__tagline">Move. Breathe. Reconnect.</p>
+        <div class="hero__cta">
+          <a href="/contact" class="btn btn--primary">Réserver un cours</a>
+          <a href="/studio" class="btn btn--ghost">Découvrir le studio</a>
+        </div>
+      </div>
+      <a href="#concept" class="hero__scroll" aria-label="Faire défiler">
+        <svg width="20" height="32" viewBox="0 0 20 32" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M10 4v24M4 22l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </section>
+
+    <section class="section section--soft" id="concept">
+      <div class="container">
+        <div class="grid grid--split">
+          <div>
+            <span class="eyebrow">Le concept</span>
+            <h2>Un espace intimiste<br />où tout commence<br />par le souffle.</h2>
+            <hr class="divider" />
+            <p>Breathe Studio est un lieu dédié au Pilates Reformer, pensé pour reconnecter le corps et l’esprit à travers le mouvement et la respiration.</p>
+            <p>Ici, chaque détail est pensé pour ralentir, se recentrer et retrouver l’essentiel.</p>
+            <a href="/concept" class="btn btn--link">En savoir plus →</a>
+          </div>
+          <img src="/images/index/yoga.webp" alt="Pratique du Pilates chez Breathe Studio" class="media-block__media" loading="eager" fetchpriority="high" decoding="async">
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid grid--4">
+          <div class="feature">
+            <svg class="feature__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M6 24c4-6 14-6 18 0s14 6 18 0" stroke-linecap="round"/>
+              <path d="M6 30c4-6 14-6 18 0s14 6 18 0" stroke-linecap="round"/>
+            </svg>
+            <h3 class="feature__title">Respirer</h3>
+            <p class="feature__desc">Revenir à soi par le souffle.</p>
+          </div>
+          <div class="feature">
+            <svg class="feature__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="24" cy="10" r="4" />
+              <path d="M24 14v18M16 20l8 4 8-4M18 40l6-8 6 8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <h3 class="feature__title">Bouger</h3>
+            <p class="feature__desc">Des mouvements justes et efficaces.</p>
+          </div>
+          <div class="feature">
+            <svg class="feature__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M24 40s-14-8-14-20a8 8 0 0114-5 8 8 0 0114 5c0 12-14 20-14 20z" stroke-linejoin="round"/>
+            </svg>
+            <h3 class="feature__title">Se reconnecter</h3>
+            <p class="feature__desc">Corps, esprit et énergie alignés.</p>
+          </div>
+          <div class="feature">
+            <svg class="feature__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="16" cy="18" r="4"/>
+              <circle cx="32" cy="18" r="4"/>
+              <path d="M8 36c0-4 4-8 8-8s8 4 8 8M24 36c0-4 4-8 8-8s8 4 8 8" stroke-linecap="round"/>
+            </svg>
+            <h3 class="feature__title">Community</h3>
+            <p class="feature__desc">Une communauté bienveillante et inspirante.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--surface">
+      <div class="container">
+        <div class="media-block media-block--reverse">
+          <div class="media-block__media" style="background-image: linear-gradient(160deg, #b89a78, #6b4a2e);"></div>
+          <div>
+            <span class="eyebrow">Notre vision</span>
+            <h2>Nous avons imaginé Breathe comme un lieu à taille humaine.</h2>
+            <hr class="divider" />
+            <p>Chaque détail contribue à une expérience plus apaisée et plus consciente du mouvement. Du choix des matériaux à l’accompagnement de notre équipe, tout est pensé pour votre bien-être.</p>
+            <a href="/concept" class="btn btn--link">En savoir plus sur le studio →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <%- include('partials/cta') %>
+  </main>
+
+  <%- include('partials/footer') %>
+
+  <script>
+    const header = document.querySelector('.site-header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        header.classList.add('is-scrolled');
+      } else {
+        header.classList.remove('is-scrolled');
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <%- include('partials/head') %>
+</head>
+<body>
+  <%- include('partials/header') %>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <div class="grid grid--split">
+          <div>
+            <h1 class="page-hero__title">Tarifs</h1>
+            <hr class="divider" />
+            <p>Des formules adaptées à<br />vos envies et à votre rythme.</p>
+          </div>
+          <div class="media-block__media" style="background-image: linear-gradient(135deg, #d6c3a8, #8a6f55);"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--soft">
+      <div class="container">
+        <div class="grid grid--2" style="gap: var(--space-5);">
+
+          <article class="pricing-block pricing-block--feature">
+            <div class="pricing-block__head">
+              <div class="pricing-block__badge" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M4 12h24v16H4z" stroke-linejoin="round"/>
+                  <path d="M2 8h28v4H2zM16 8v20" stroke-linejoin="round"/>
+                  <path d="M16 8s-4-6-8-3 2 7 8 3zM16 8s4-6 8-3-2 7-8 3z" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <span class="eyebrow">Offre de lancement</span>
+              <h2 class="pricing-block__title">PACK EARLY BIRD</h2>
+              <p class="pricing-block__price">120€ <small>les 5 séances (24€ l’unité)</small></p>
+              <p class="pricing-block__hint">Valable 1 mois à partir de la date d’achat</p>
+            </div>
+          </article>
+
+          <article class="pricing-block">
+            <div class="pricing-block__head">
+              <span class="eyebrow">Abonnement – Offre de lancement</span>
+            </div>
+            <ul class="pricing-list">
+              <li>
+                <span class="pricing-list__label">1x par semaine</span>
+                <span class="pricing-list__value"><strong>109€</strong> au lieu de 129€ pendant 6 mois</span>
+              </li>
+              <li>
+                <span class="pricing-list__label">2x par semaine</span>
+                <span class="pricing-list__value"><strong>199€</strong> au lieu de 229€ pendant 6 mois</span>
+              </li>
+            </ul>
+          </article>
+
+        </div>
+
+        <div class="grid grid--3" style="gap: var(--space-5); margin-top: var(--space-5);">
+
+          <article class="pricing-block">
+            <span class="eyebrow">Pack Découverte</span>
+            <p class="pricing-block__price">99€</p>
+            <p class="pricing-block__hint">les 3 séances (33€ l’unité)*</p>
+            <hr class="divider" style="margin: var(--space-5) 0;" />
+            <p class="pricing-block__footnote">* Valable 1 mois à partir de la date d’achat</p>
+          </article>
+
+          <article class="pricing-block">
+            <span class="eyebrow">Abonnements</span>
+            <ul class="pricing-list">
+              <li>
+                <span class="pricing-list__label">1 séance / semaine</span>
+                <span class="pricing-list__value"><strong>129€</strong> soit 32€ la séance</span>
+              </li>
+              <li>
+                <span class="pricing-list__label">2 séances / semaine</span>
+                <span class="pricing-list__value"><strong>229€</strong> soit 28€60 la séance</span>
+              </li>
+              <li>
+                <span class="pricing-list__label">3 séances / semaine</span>
+                <span class="pricing-list__value"><strong>319€</strong> soit 26€60 la séance</span>
+              </li>
+            </ul>
+            <p class="pricing-block__footnote">Engagement 4 mois</p>
+          </article>
+
+          <article class="pricing-block">
+            <span class="eyebrow">Packs</span>
+            <ul class="pricing-list">
+              <li>
+                <span class="pricing-list__label">1 séance</span>
+                <span class="pricing-list__value"><strong>49€</strong></span>
+              </li>
+              <li>
+                <span class="pricing-list__label">5 séances</span>
+                <span class="pricing-list__value"><strong>195€</strong> soit 39€ la séance</span>
+              </li>
+              <li>
+                <span class="pricing-list__label">10 séances</span>
+                <span class="pricing-list__value"><strong>370€</strong> soit 37€ la séance</span>
+              </li>
+              <li>
+                <span class="pricing-list__label">20 séances</span>
+                <span class="pricing-list__value"><strong>680€</strong> soit 34€ la séance</span>
+              </li>
+            </ul>
+          </article>
+
+        </div>
+
+        <div style="margin-top: var(--space-7);">
+          <div style="text-align:center; margin-bottom: var(--space-5);">
+            <span class="eyebrow">Cours privés</span>
+          </div>
+          <div class="grid grid--2" style="gap: var(--space-5);">
+            <article class="pricing-block">
+              <h3 class="pricing-block__sub">SOLO</h3>
+              <ul class="pricing-list">
+                <li>
+                  <span class="pricing-list__label">1 cours privé</span>
+                  <span class="pricing-list__value"><strong>100€</strong></span>
+                </li>
+                <li>
+                  <span class="pricing-list__label">5 cours privé</span>
+                  <span class="pricing-list__value"><strong>450€</strong> soit 90€ la séance</span>
+                </li>
+                <li>
+                  <span class="pricing-list__label">10 cours privé</span>
+                  <span class="pricing-list__value"><strong>800€</strong> soit 80€ la séance</span>
+                </li>
+              </ul>
+            </article>
+            <article class="pricing-block">
+              <h3 class="pricing-block__sub">DOUBLE</h3>
+              <ul class="pricing-list">
+                <li>
+                  <span class="pricing-list__label">1 cours privé</span>
+                  <span class="pricing-list__value"><strong>150€</strong></span>
+                </li>
+                <li>
+                  <span class="pricing-list__label">5 cours privé</span>
+                  <span class="pricing-list__value"><strong>700€</strong> soit 140€ la séance</span>
+                </li>
+                <li>
+                  <span class="pricing-list__label">10 cours privé</span>
+                  <span class="pricing-list__value"><strong>1300€</strong> soit 130€ la séance</span>
+                </li>
+              </ul>
+            </article>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="pricing-footer">
+          <div class="pricing-footer__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M12 8v4M12 16h.01" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <p>Les packs et abonnements ne sont ni remboursables, ni transférables.<br />Pour toute question, notre équipe est à votre écoute.</p>
+          <a href="/contact" class="btn btn--link">Nous contacter →</a>
+        </div>
+      </div>
+    </section>
+
+    <%- include('partials/cta') %>
+  </main>
+
+  <%- include('partials/footer') %>
+</body>
+</html>

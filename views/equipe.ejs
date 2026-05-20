@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <%- include('partials/head') %>
+</head>
+<body>
+  <%- include('partials/header') %>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <div class="grid grid--split">
+          <div>
+            <span class="eyebrow">L’équipe</span>
+            <h1 class="page-hero__title">Des passionnés à vos côtés.</h1>
+            <hr class="divider" />
+            <p>Une équipe bienveillante et qualifiée pour vous accompagner, vous inspirer et vous aider à révéler le meilleur de vous-même.</p>
+          </div>
+          <div class="media-block__media" style="background-image: linear-gradient(135deg, #d6c3a8, #a8896a);"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--soft">
+      <div class="container">
+        <div style="text-align:center; margin-bottom: var(--space-7);">
+          <span class="eyebrow">Notre équipe</span>
+          <h2>À l’écoute, exigeante et bienveillante.</h2>
+          <p>Nous sommes là pour vous accompagner à chaque étape de votre pratique.</p>
+        </div>
+
+        <div class="grid grid--4">
+          <article class="team-card">
+            <div class="team-card__photo" style="background-image: linear-gradient(160deg, #c9b89a, #4a3525);"></div>
+            <h3 class="team-card__name">Widiane</h3>
+            <p class="team-card__role">Fondatrice & Coach</p>
+            <p class="team-card__bio">Passionnée de mouvement et de bien-être, Widiane a imaginé Breathe Studio comme un lieu où chacun peut se reconnecter à soi.</p>
+          </article>
+          <article class="team-card">
+            <div class="team-card__photo" style="background-image: linear-gradient(160deg, #b89a78, #3a2a1c);"></div>
+            <h3 class="team-card__name">Camille</h3>
+            <p class="team-card__role">Coach</p>
+            <p class="team-card__bio">Spécialisée en Pilates Reformer, Camille accompagne avec précision et bienveillance pour vous aider à atteindre vos objectifs.</p>
+          </article>
+          <article class="team-card">
+            <div class="team-card__photo" style="background-image: linear-gradient(160deg, #d6c3a8, #6b4a2e);"></div>
+            <h3 class="team-card__name">Marine</h3>
+            <p class="team-card__role">Coach</p>
+            <p class="team-card__bio">À l’écoute et attentive, Marine vous guide pour renforcer votre corps tout en respectant votre rythme.</p>
+          </article>
+          <article class="team-card">
+            <div class="team-card__photo" style="background-image: linear-gradient(160deg, #a8896a, #4a3525);"></div>
+            <h3 class="team-card__name">Chloé</h3>
+            <p class="team-card__role">Coach</p>
+            <p class="team-card__bio">Énergique et motivante, Chloé vous pousse à vous dépasser dans la bonne humeur et la sécurité.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="media-block media-block--reverse">
+          <div class="media-block__media" style="background-image: linear-gradient(135deg, #d6c3a8, #8a6f55);"></div>
+          <div>
+            <span class="eyebrow">Notre approche</span>
+            <h2>Plus qu’un cours, une expérience humaine.</h2>
+            <hr class="divider" />
+            <p>Nous croyons en la puissance du mouvement conscient et en la force d’une communauté soudée. Notre équipe est là pour vous inspirer, vous encourager et faire de chaque séance un moment unique.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <%- include('partials/cta') %>
+  </main>
+
+  <%- include('partials/footer') %>
+</body>
+</html>
