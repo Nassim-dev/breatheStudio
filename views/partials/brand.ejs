@@ -1,0 +1,17 @@
+<%
+  const logoDark = imgUrl('brand.logo-dark');
+  const logoLight = imgUrl('brand.logo-light');
+  const href = (typeof brandHref !== 'undefined' && brandHref) ? brandHref : '/';
+  const tag = (typeof brandTag !== 'undefined' && brandTag !== null) ? brandTag : 'Studio';
+%>
+<a href="<%= href %>" class="brand<%= logoDark ? ' brand--logo' : '' %>" aria-label="Breathe Studio — accueil">
+  <% if (logoDark) { %>
+    <img src="<%= logoDark %>" alt="Breathe Studio" class="brand__logo brand__logo--dark" />
+    <% if (logoLight) { %>
+      <img src="<%= logoLight %>" alt="" aria-hidden="true" class="brand__logo brand__logo--light" />
+    <% } %>
+  <% } else { %>
+    <span class="brand__name">Breathe</span>
+    <% if (tag) { %><span class="brand__tag"><%= tag %></span><% } %>
+  <% } %>
+</a>

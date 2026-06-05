@@ -15,6 +15,7 @@ const nodemailer = require('nodemailer');
 const fs = require('fs');
 
 const courses = require('./lib/courses');
+const pageImages = require('./lib/pageImages');
 const admin = require('./lib/admin');
 
 const app = express();
@@ -23,6 +24,7 @@ const faqItems = JSON.parse(
   fs.readFileSync(path.join(__dirname, 'data', 'faq.json'), 'utf8')
 );
 courses.ensureFsLayout();
+pageImages.ensureFsLayout();
 const PORT = process.env.PORT || 3001;
 const isProd = process.env.NODE_ENV === 'production';
 const SITE_URL = process.env.SITE_URL || `http://localhost:${PORT}`;
@@ -102,6 +104,10 @@ app.use((req, res, next) => {
   res.locals.canonical = SITE_URL + req.path.replace(/\/$/, '') || SITE_URL;
   res.locals.year = new Date().getFullYear();
   res.locals.devReload = !isProd;
+  const imgs = pageImages.readAll();
+  res.locals.pageImages = imgs;
+  res.locals.bgImg = (slot) => pageImages.bgStyle(imgs, slot);
+  res.locals.imgUrl = (slot) => pageImages.urlOf(imgs, slot);
   next();
 });
 
