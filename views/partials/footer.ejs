@@ -32,6 +32,9 @@
         <h4>Contact</h4>
         <ul>
           <li>21 Boulevard Henri IV<br />75004 Paris</li>
+          <% if (typeof contactPhone !== 'undefined' && contactPhone) { %>
+            <li><a href="tel:<%= contactPhone.replace(/\s+/g, '') %>"><%= contactPhone %></a></li>
+          <% } %>
           <li><a href="mailto:contact.breathestudio@gmail.com">contact.breathestudio@gmail.com</a></li>
           <li><a href="https://instagram.com/breathe.studioparis" rel="noopener" target="_blank">Instagram</a></li>
         </ul>
