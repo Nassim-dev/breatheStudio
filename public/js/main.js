@@ -52,4 +52,14 @@
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     reveal();
   }
+  const header = document.querySelector('.site-header');
+  if (header) {
+    const SCROLL_THRESHOLD = 24;
+    const updateHeader = function () {
+      header.classList.toggle('is-scrolled', window.scrollY > SCROLL_THRESHOLD);
+    };
+    updateHeader();
+    window.addEventListener('scroll', updateHeader, { passive: true });
+  }
+
 })();
