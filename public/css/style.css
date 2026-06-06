@@ -284,7 +284,7 @@ ul { padding: 0; margin: 0; list-style: none; }
   position: absolute; inset: 0;
   background-image: 
     linear-gradient(to bottom, rgba(235, 227, 212, 0.3), rgba(235, 227, 212, 0.1)),
-    url('/images/index/cloud.jpg');
+    url('/images/index/main.jpeg');
   background-size: cover;
   background-position: center;
   z-index: 0;

@@ -114,7 +114,7 @@ function render(view, meta) {
     res.render(view, {
       title: meta.title,
       description: meta.description,
-      ogImage: meta.ogImage || '/images/index/cloud.jpg'
+      ogImage: meta.ogImage || '/images/index/main.jpeg'
     });
   };
 }
@@ -133,7 +133,7 @@ app.get('/cours', (req, res) => {
   res.render('cours', {
     title: 'Les cours de Pilates Reformer — Breathe Studio',
     description: 'Des cours de Pilates Reformer adaptés à tous les niveaux : Reformer Essentiel, Renforcement, Sculpt, Douceur...',
-    ogImage: '/images/index/cloud.jpg',
+    ogImage: '/images/index/main.jpeg',
     courses: courses.readAll(),
     levelLabel: courses.levelLabel
   });
@@ -158,7 +158,7 @@ app.get('/faq', (req, res) => {
   res.render('faq', {
     title: 'FAQ — Breathe Studio',
     description: 'Toutes les réponses à vos questions sur les cours de Pilates Reformer chez Breathe Studio.',
-    ogImage: '/images/index/cloud.jpg',
+    ogImage: '/images/index/main.jpeg',
     faqItems
   });
 });
