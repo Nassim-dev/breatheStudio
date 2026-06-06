@@ -48,7 +48,8 @@
     "addressRegion": "Île-de-France",
     "addressCountry": "FR"
   },
-  "email": "contact.breathestudio@gmail.com",
+  "email": "contact.breathestudio@gmail.com",<% if (typeof contactPhone !== 'undefined' && contactPhone) { %>
+  "telephone": "<%= contactPhone %>",<% } %>
   "areaServed": "Paris",
   "priceRange": "€€",
   "openingHours": "Mo-Su 07:00-21:00",

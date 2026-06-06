@@ -29,6 +29,8 @@ const SITE_URL = process.env.SITE_URL || `http://localhost:${PORT}`;
 // ID de mesure Google Analytics 4 (ex: G-XXXXXXXXXX). Actif uniquement en prod
 // pour ne pas polluer les statistiques avec le trafic de développement.
 const GA_ID = isProd ? (process.env.GA_MEASUREMENT_ID || '') : '';
+// Téléphone public du studio (affiché dans le footer + JSON-LD). Vide = masqué.
+const CONTACT_PHONE = process.env.CONTACT_PHONE || '';
 
 app.set('trust proxy', 1);
 app.set('view engine', 'ejs');
@@ -104,6 +106,7 @@ app.use((req, res, next) => {
   res.locals.siteUrl = SITE_URL;
   res.locals.canonical = SITE_URL + req.path.replace(/\/$/, '') || SITE_URL;
   res.locals.gaId = GA_ID;
+  res.locals.contactPhone = CONTACT_PHONE;
   res.locals.year = new Date().getFullYear();
   res.locals.devReload = !isProd;
   next();
@@ -120,19 +123,19 @@ function render(view, meta) {
 }
 
 app.get('/', render('index', {
-  title: 'Breathe Studio — Pilates Reformer à Paris',
-  description: 'Breathe Studio est un espace intimiste dédié au Pilates Reformer à Paris. Move. Breathe. Reconnect.'
+  title: 'Pilates Reformer Paris 4 · Breathe Studio Bastille',
+  description: 'Studio de Pilates Reformer intimiste au cœur de Paris 4 (Bastille / Marais). Cours en petit groupe, tous niveaux. Move. Breathe. Reconnect.'
 }));
 
 app.get('/concept', render('concept', {
-  title: 'Notre concept — Breathe Studio',
-  description: 'Le souffle, le mouvement, l’essentiel. Découvrez le concept de Breathe Studio, un lieu pensé pour ralentir et se recentrer.'
+  title: 'Notre concept de Pilates Reformer · Breathe Studio Paris',
+  description: 'Le souffle, le mouvement, l’essentiel. Découvrez le concept de Breathe Studio, un lieu intimiste à Paris pensé pour ralentir et se recentrer.'
 }));
 
 app.get('/cours', (req, res) => {
   res.render('cours', {
-    title: 'Les cours de Pilates Reformer — Breathe Studio',
-    description: 'Des cours de Pilates Reformer adaptés à tous les niveaux : Reformer Essentiel, Renforcement, Sculpt, Douceur...',
+    title: 'Cours de Pilates Reformer à Paris · Breathe Studio',
+    description: 'Cours Reformer Essentiel, Renforcement, Sculpt et Douceur. Petits groupes, tous niveaux, studio Pilates Reformer Paris 4 Bastille.',
     ogImage: '/images/index/main.jpeg',
     courses: courses.readAll(),
     levelLabel: courses.levelLabel
@@ -140,24 +143,24 @@ app.get('/cours', (req, res) => {
 });
 
 app.get('/studio', render('studio', {
-  title: 'Le studio — Breathe Studio Paris',
-  description: 'Un lieu apaisant au cœur de Paris. Découvrez le studio Breathe : simplicité, lumière, harmonie.'
+  title: 'Studio Pilates Reformer Paris Bastille · Breathe Studio',
+  description: 'Un espace apaisant et intimiste au cœur de Paris 4. Reformers haut de gamme, lumière, harmonie. Découvrez le studio Breathe à Bastille.'
 }));
 
 app.get('/equipe', render('equipe', {
-  title: 'L’équipe — Breathe Studio',
-  description: 'Une équipe bienveillante et qualifiée pour vous accompagner dans votre pratique du Pilates Reformer.'
+  title: 'L’équipe d’instructeurs · Breathe Studio Paris',
+  description: 'Une équipe bienveillante et certifiée pour vous accompagner dans votre pratique du Pilates Reformer à Paris. Faites connaissance avec Breathe Studio.'
 }));
 
 app.get('/tarifs', render('tarifs', {
-  title: 'Tarifs — Breathe Studio',
-  description: 'Découvrez nos tarifs et formules pour le Pilates Reformer chez Breathe Studio.'
+  title: 'Tarifs Pilates Reformer Paris · Breathe Studio',
+  description: 'Découvrez nos tarifs et formules de Pilates Reformer : cartes, abonnements et cours privés. Studio Breathe, Paris 4 Bastille.'
 }));
 
 app.get('/faq', (req, res) => {
   res.render('faq', {
-    title: 'FAQ — Breathe Studio',
-    description: 'Toutes les réponses à vos questions sur les cours de Pilates Reformer chez Breathe Studio.',
+    title: 'FAQ Pilates Reformer Paris · Breathe Studio',
+    description: 'Vos questions sur le Pilates Reformer : niveaux, réservations, tarifs, accès. Studio Breathe, 21 Bd Henri IV, Paris 4 Bastille.',
     ogImage: '/images/index/main.jpeg',
     faqItems
   });
@@ -165,8 +168,8 @@ app.get('/faq', (req, res) => {
 
 app.get('/contact', csrfProtection, (req, res) => {
   res.render('contact', {
-    title: 'Contact — Breathe Studio',
-    description: 'Contactez Breathe Studio pour toute information sur nos cours de Pilates Reformer à Paris.',
+    title: 'Contact · Breathe Studio Pilates Reformer Paris 4',
+    description: 'Contactez Breathe Studio, studio de Pilates Reformer au 21 Bd Henri IV, Paris 4 Bastille. Informations, réservations et accès.',
     csrfToken: req.csrfToken(),
     formData: {},
     errors: [],
@@ -267,16 +270,27 @@ app.get('/robots.txt', (req, res) => {
 });
 
 app.get('/sitemap.xml', (req, res) => {
+  const lastmod = new Date().toISOString().slice(0, 10);
   const urls = ['/', ...NAV.map(n => n.href)];
   const xml =
     '<?xml version="1.0" encoding="UTF-8"?>\n' +
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     urls.map(u =>
-      `  <url><loc>${SITE_URL}${u}</loc><changefreq>monthly</changefreq><priority>${u === '/' ? '1.0' : '0.7'}</priority></url>`
+      `  <url><loc>${SITE_URL}${u}</loc><lastmod>${lastmod}</lastmod><changefreq>monthly</changefreq><priority>${u === '/' ? '1.0' : '0.7'}</priority></url>`
     ).join('\n') +
     '\n</urlset>\n';
   res.type('application/xml').send(xml);
 });
+
+app.get('/mentions-legales', render('mentions-legales', {
+  title: 'Mentions légales · Breathe Studio',
+  description: 'Mentions légales du site Breathe Studio, studio de Pilates Reformer à Paris.'
+}));
+
+app.get('/politique-confidentialite', render('politique-confidentialite', {
+  title: 'Politique de confidentialité · Breathe Studio',
+  description: 'Politique de confidentialité et gestion des données personnelles du site Breathe Studio.'
+}));
 
 admin.mountAdmin(app, csrfProtection);
 
