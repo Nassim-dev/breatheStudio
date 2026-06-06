@@ -26,6 +26,9 @@ courses.ensureFsLayout();
 const PORT = process.env.PORT || 3001;
 const isProd = process.env.NODE_ENV === 'production';
 const SITE_URL = process.env.SITE_URL || `http://localhost:${PORT}`;
+// ID de mesure Google Analytics 4 (ex: G-XXXXXXXXXX). Actif uniquement en prod
+// pour ne pas polluer les statistiques avec le trafic de développement.
+const GA_ID = isProd ? (process.env.GA_MEASUREMENT_ID || '') : '';
 
 app.set('trust proxy', 1);
 app.set('view engine', 'ejs');
@@ -37,11 +40,11 @@ app.use(helmet({
     useDefaults: true,
     directives: {
       'default-src': ["'self'"],
-      'script-src': ["'self'"],
+      'script-src': ["'self'", 'https://www.googletagmanager.com'],
       'style-src': ["'self'", 'https://fonts.googleapis.com'],
       'font-src': ["'self'", 'https://fonts.gstatic.com', 'data:'],
       'img-src': ["'self'", 'data:', 'https:'],
-      'connect-src': ["'self'"],
+      'connect-src': ["'self'", 'https://www.google-analytics.com', 'https://*.google-analytics.com', 'https://*.analytics.google.com', 'https://www.googletagmanager.com'],
       'object-src': ["'none'"],
       'frame-ancestors': ["'none'"],
       'base-uri': ["'self'"],
@@ -100,6 +103,7 @@ app.use((req, res, next) => {
   res.locals.currentPath = req.path;
   res.locals.siteUrl = SITE_URL;
   res.locals.canonical = SITE_URL + req.path.replace(/\/$/, '') || SITE_URL;
+  res.locals.gaId = GA_ID;
   res.locals.year = new Date().getFullYear();
   res.locals.devReload = !isProd;
   next();
@@ -110,7 +114,7 @@ function render(view, meta) {
     res.render(view, {
       title: meta.title,
       description: meta.description,
-      ogImage: meta.ogImage || '/images/og-default.jpg'
+      ogImage: meta.ogImage || '/images/index/cloud.jpg'
     });
   };
 }
@@ -129,7 +133,7 @@ app.get('/cours', (req, res) => {
   res.render('cours', {
     title: 'Les cours de Pilates Reformer — Breathe Studio',
     description: 'Des cours de Pilates Reformer adaptés à tous les niveaux : Reformer Essentiel, Renforcement, Sculpt, Douceur...',
-    ogImage: '/images/og-default.jpg',
+    ogImage: '/images/index/cloud.jpg',
     courses: courses.readAll(),
     levelLabel: courses.levelLabel
   });
@@ -154,7 +158,7 @@ app.get('/faq', (req, res) => {
   res.render('faq', {
     title: 'FAQ — Breathe Studio',
     description: 'Toutes les réponses à vos questions sur les cours de Pilates Reformer chez Breathe Studio.',
-    ogImage: '/images/og-default.jpg',
+    ogImage: '/images/index/cloud.jpg',
     faqItems
   });
 });
