@@ -152,9 +152,14 @@ ul { padding: 0; margin: 0; list-style: none; }
 }
 .brand {
   display: inline-flex;
-  flex-direction: column;
+  align-items: center;
   line-height: 1;
   color: var(--color-text);
+}
+.brand__logo {
+  height: 48px;
+  width: auto;
+  display: block;
 }
 .brand__name {
   font-family: var(--font-serif);
@@ -206,12 +211,12 @@ ul { padding: 0; margin: 0; list-style: none; }
   padding: var(--space-2);
   position: relative;
   z-index: 1001;
-  width: 44px;
-  height: 44px;
+  width: 38px;
+  height: 38px;
 }
 .nav-toggle__bar {
   display: block;
-  width: 24px;
+  width: 21px;
   height: 2px;
   background: var(--color-text);
   margin: 5px auto;
@@ -312,6 +317,12 @@ ul { padding: 0; margin: 0; list-style: none; }
 .hero__tagline {
   font-style: italic;
   color: var(--color-text-soft);
+  margin-bottom: var(--space-2);
+}
+.hero__location {
+  font-size: var(--fs-sm);
+  color: var(--color-text-soft);
+  letter-spacing: 0.04em;
   margin-bottom: var(--space-6);
 }
 .hero__cta { display: inline-flex; gap: var(--space-4); flex-wrap: wrap; justify-content: center; }
@@ -376,7 +387,7 @@ ul { padding: 0; margin: 0; list-style: none; }
 }
 
 /* Pictos features */
-.feature { text-align: center; padding: var(--space-5) var(--space-4); }
+.feature { text-align: center; padding: var(--space-4) var(--space-3); }
 .feature__icon {
   width: 44px;
   height: 44px;
