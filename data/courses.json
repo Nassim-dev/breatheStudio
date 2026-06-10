@@ -9,15 +9,15 @@
   },
   {
     "id": "renforcement",
-    "title": "Renforcement",
+    "title": "Reformer Niveau 1",
     "description": "Renforcez l'ensemble du corps, améliorez votre posture et gagnez en tonicité.",
-    "level": "intermediaire",
+    "level": "debutant",
     "image": "",
     "order": 2
   },
   {
     "id": "sculpt",
-    "title": "Sculpt",
+    "title": "Reformer Niveau 2",
     "description": "Travail ciblé pour tonifier, sculpter et allonger la silhouette.",
     "level": "intermediaire-avance",
     "image": "",
@@ -25,9 +25,9 @@
   },
   {
     "id": "douceur",
-    "title": "Douceur",
+    "title": "Reformer Niveau 3",
     "description": "Un cours plus lent et profond pour relâcher, respirer et se recentrer.",
-    "level": "tous-niveaux",
+    "level": "avance",
     "image": "",
     "order": 4
   }
