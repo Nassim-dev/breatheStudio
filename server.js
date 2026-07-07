@@ -231,7 +231,7 @@ app.post(
           from: process.env.MAIL_FROM || '"Breathe Studio" <no-reply@breathestudio.fr>',
           to: process.env.MAIL_TO || 'contact@breathestudio.fr',
           replyTo: formData.email,
-          subject: `[Contact site] ${formData.subject}`,
+          subject: `[Contact Breathe Studio] ${formData.subject}`,
           text:
             `Nom: ${formData.name}\n` +
             `Email: ${formData.email}\n\n` +
