@@ -655,12 +655,19 @@ ul { padding: 0; margin: 0; list-style: none; }
   border-bottom: 1px solid var(--color-border);
 }
 .pricing-list li:last-child { border-bottom: 0; padding-bottom: 0; }
-.pricing-list__item {
+.pricing-list .pricing-list__item {
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
 }
+.pricing-list__info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-2);
+}
+.pricing-list__item .btn--sm { flex-shrink: 0; }
 .pricing-list__label {
   font-size: var(--fs-base);
   color: var(--color-text);
@@ -877,6 +884,8 @@ ul { padding: 0; margin: 0; list-style: none; }
   .form__row { grid-template-columns: 1fr; }
   .site-footer__grid { grid-template-columns: 1fr; }
   .section { padding: var(--space-7) 0; }
+  .pricing-list .pricing-list__item { flex-direction: column; align-items: flex-start; gap: var(--space-3); }
+  .pricing-list .pricing-list__item .btn--sm { align-self: stretch; }
 }
 
 @media (prefers-reduced-motion: reduce) {
