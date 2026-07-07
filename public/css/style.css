@@ -272,6 +272,7 @@ ul { padding: 0; margin: 0; list-style: none; }
   color: var(--color-text);
 }
 .btn--link:hover { color: var(--color-accent); border-color: var(--color-accent); }
+.btn--sm { padding: var(--space-2) var(--space-4); font-size: var(--fs-xs); }
 
 /* Hero */
 .hero {
@@ -654,6 +655,12 @@ ul { padding: 0; margin: 0; list-style: none; }
   border-bottom: 1px solid var(--color-border);
 }
 .pricing-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.pricing-list__item {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
 .pricing-list__label {
   font-size: var(--fs-base);
   color: var(--color-text);
