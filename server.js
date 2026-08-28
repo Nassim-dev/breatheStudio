@@ -32,6 +32,16 @@ const GA_ID = isProd ? (process.env.GA_MEASUREMENT_ID || '') : '';
 // Téléphone public du studio (affiché dans le footer + JSON-LD). Vide = masqué.
 const CONTACT_PHONE = process.env.CONTACT_PHONE || '';
 
+// Offre "portes ouvertes" (-15% sur les packs séances) : bornes horaires en
+// Europe/Paris (CEST, UTC+2 en septembre). La bannière et les prix barrés sur
+// /tarifs s'activent et se désactivent automatiquement sur cette fenêtre.
+const PROMO_PORTES_OUVERTES_START = new Date('2026-09-18T00:00:00+02:00');
+const PROMO_PORTES_OUVERTES_END = new Date('2026-09-21T00:00:00+02:00');
+function isPromoPortesOuvertesActive() {
+  const now = Date.now();
+  return now >= PROMO_PORTES_OUVERTES_START.getTime() && now < PROMO_PORTES_OUVERTES_END.getTime();
+}
+
 app.set('trust proxy', 1);
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
@@ -152,10 +162,14 @@ app.get('/equipe', render('equipe', {
   description: 'Une équipe bienveillante et certifiée pour vous accompagner dans votre pratique du Pilates Reformer à Paris. Faites connaissance avec Breathe Studio.'
 }));
 
-app.get('/tarifs', render('tarifs', {
-  title: 'Tarifs Pilates Reformer Paris · Breathe Studio',
-  description: 'Découvrez nos tarifs et formules de Pilates Reformer : cartes, abonnements et cours privés. Studio Breathe, Paris 4 Bastille.'
-}));
+app.get('/tarifs', (req, res) => {
+  res.render('tarifs', {
+    title: 'Tarifs Pilates Reformer Paris · Breathe Studio',
+    description: 'Découvrez nos tarifs et formules de Pilates Reformer : cartes, abonnements et cours privés. Studio Breathe, Paris 4 Bastille.',
+    ogImage: '/images/index/main.jpeg',
+    promoActive: isPromoPortesOuvertesActive()
+  });
+});
 
 app.get('/faq', (req, res) => {
   res.render('faq', {

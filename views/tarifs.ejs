@@ -15,6 +15,14 @@
       </div>
     </section>
 
+    <% if (promoActive) { %>
+    <section class="promo-banner">
+      <div class="container">
+        <p class="promo-banner__text"><strong>Offre portes ouvertes</strong> valable du 18 septembre au 20 septembre inclus — <strong>-15%</strong> sur les premiers inscrits</p>
+      </div>
+    </section>
+    <% } %>
+
     <section class="section section--soft">
       <div class="container">
         <div class="grid grid--2" style="gap: var(--space-5);">
@@ -49,7 +57,11 @@
               </div>
               <span class="eyebrow">Offre de lancement</span>
               <h2 class="pricing-block__title">PACK DÉCOUVERTE</h2>
-              <p class="pricing-block__price">35€ <small>les 2 séances (17,50€ l’unité)</small></p>
+              <% if (promoActive) { %>
+                <p class="pricing-block__price"><span class="price-strike">35€</span><span class="price-promo">29,75€</span> <small>les 2 séances</small></p>
+              <% } else { %>
+                <p class="pricing-block__price">35€ <small>les 2 séances (17,50€ l’unité)</small></p>
+              <% } %>
               <p class="pricing-block__hint">Valable 1 mois à partir de la date d’achat</p>
             </div>
             <a href="https://backoffice.bsport.io/pass-express-checkout/5798/762862/paymentPack" class="btn btn--primary pricing-block__cta" target="_blank" rel="noopener">Réserver ma place<span class="pricing-block__cta-arrow" aria-hidden="true">→</span></a>
@@ -115,28 +127,52 @@
               <li class="pricing-list__item">
                 <div class="pricing-list__info">
                   <span class="pricing-list__label">1 séance</span>
-                  <span class="pricing-list__value"><strong>49€</strong></span>
+                  <span class="pricing-list__value">
+                    <% if (promoActive) { %>
+                      <span class="price-strike">35€</span><strong class="price-promo">29,75€</strong>
+                    <% } else { %>
+                      <strong>35€</strong>
+                    <% } %>
+                  </span>
                 </div>
                 <a href="https://backoffice.bsport.io/pass-express-checkout/5798/762863/paymentPack" class="btn btn--ghost btn--sm" target="_blank" rel="noopener">Réserver</a>
               </li>
               <li class="pricing-list__item">
                 <div class="pricing-list__info">
                   <span class="pricing-list__label">5 séances</span>
-                  <span class="pricing-list__value"><strong>195€</strong> soit 39€ la séance</span>
+                  <span class="pricing-list__value">
+                    <% if (promoActive) { %>
+                      <span class="price-strike">160€</span><strong class="price-promo">136€</strong> soit 27,20€ la séance
+                    <% } else { %>
+                      <strong>160€</strong> soit 32€ la séance
+                    <% } %>
+                  </span>
                 </div>
                 <a href="https://backoffice.bsport.io/pass-express-checkout/5798/762869/paymentPack" class="btn btn--ghost btn--sm" target="_blank" rel="noopener">Réserver</a>
               </li>
               <li class="pricing-list__item">
                 <div class="pricing-list__info">
                   <span class="pricing-list__label">10 séances</span>
-                  <span class="pricing-list__value"><strong>370€</strong> soit 37€ la séance</span>
+                  <span class="pricing-list__value">
+                    <% if (promoActive) { %>
+                      <span class="price-strike">300€</span><strong class="price-promo">255€</strong> soit 25,50€ la séance
+                    <% } else { %>
+                      <strong>300€</strong> soit 30€ la séance
+                    <% } %>
+                  </span>
                 </div>
                 <a href="https://backoffice.bsport.io/pass-express-checkout/5798/762870/paymentPack" class="btn btn--ghost btn--sm" target="_blank" rel="noopener">Réserver</a>
               </li>
               <li class="pricing-list__item">
                 <div class="pricing-list__info">
                   <span class="pricing-list__label">20 séances</span>
-                  <span class="pricing-list__value"><strong>680€</strong> soit 34€ la séance</span>
+                  <span class="pricing-list__value">
+                    <% if (promoActive) { %>
+                      <span class="price-strike">560€</span><strong class="price-promo">476€</strong> soit 23,80€ la séance
+                    <% } else { %>
+                      <strong>560€</strong> soit 28€ la séance
+                    <% } %>
+                  </span>
                 </div>
                 <a href="https://backoffice.bsport.io/pass-express-checkout/5798/762872/paymentPack" class="btn btn--ghost btn--sm" target="_blank" rel="noopener">Réserver</a>
               </li>
