@@ -35,7 +35,7 @@ const CONTACT_PHONE = process.env.CONTACT_PHONE || '';
 // Offre "portes ouvertes" (-15% sur les packs séances) : bornes horaires en
 // Europe/Paris (CEST, UTC+2 en septembre). La bannière et les prix barrés sur
 // /tarifs s'activent et se désactivent automatiquement sur cette fenêtre.
-const PROMO_PORTES_OUVERTES_START = new Date('2026-06-18T00:00:00+02:00');
+const PROMO_PORTES_OUVERTES_START = new Date('2026-09-18T00:00:00+02:00');
 const PROMO_PORTES_OUVERTES_END = new Date('2026-09-21T00:00:00+02:00');
 function isPromoPortesOuvertesActive() {
   const now = Date.now();
