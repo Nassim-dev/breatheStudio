@@ -683,6 +683,37 @@ ul { padding: 0; margin: 0; list-style: none; }
   margin-right: 6px;
 }
 
+/* Bannière promo (offre portes ouvertes) */
+.promo-banner {
+  background: var(--color-accent);
+  color: var(--color-bg);
+}
+.promo-banner .container {
+  padding-top: var(--space-4);
+  padding-bottom: var(--space-4);
+  text-align: center;
+}
+.promo-banner__text {
+  margin: 0;
+  font-size: var(--fs-sm);
+  letter-spacing: 0.02em;
+  color: var(--color-bg);
+}
+
+.price-strike {
+  text-decoration: line-through;
+  color: var(--color-muted);
+  font-weight: 400;
+  margin-right: var(--space-2);
+}
+.price-promo {
+  color: var(--color-danger);
+}
+.pricing-block__price .price-strike {
+  font-size: 0.5em;
+  vertical-align: middle;
+}
+
 .pricing-footer {
   background: var(--color-bg-soft);
   border-radius: var(--radius-lg);
