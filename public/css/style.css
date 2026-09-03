@@ -687,10 +687,13 @@ ul { padding: 0; margin: 0; list-style: none; }
 .promo-banner {
   background: var(--color-accent);
   color: var(--color-bg);
+  /* L'en-tête est fixed : on décale la bande pour qu'elle passe dessous. */
+  margin-top: var(--header-h);
 }
+.promo-banner + .page-hero { padding-top: var(--space-7); }
 .promo-banner .container {
-  padding-top: var(--space-4);
-  padding-bottom: var(--space-4);
+  padding-top: var(--space-3);
+  padding-bottom: var(--space-3);
   text-align: center;
 }
 .promo-banner__text {
@@ -698,6 +701,127 @@ ul { padding: 0; margin: 0; list-style: none; }
   font-size: var(--fs-sm);
   letter-spacing: 0.02em;
   color: var(--color-bg);
+}
+.promo-banner__text strong { font-weight: 600; }
+
+/* Offres : carte promo + abonnements */
+.offers { display: grid; gap: var(--space-6); align-items: stretch; }
+.offers--split { grid-template-columns: 1.05fr 1fr; }
+.offers--single { max-width: 600px; margin: 0 auto; }
+.offers__packs { gap: var(--space-6); align-items: stretch; }
+
+/* Carte "offre portes ouvertes" */
+.offer-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(155deg, var(--color-surface) 0%, var(--color-bg-alt) 100%);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-md);
+}
+.offer-card__body { position: relative; z-index: 1; }
+.offer-card__eyebrow {
+  margin: 0 0 var(--space-2);
+  text-align: center;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+.offer-card__title {
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 4.6vw, 2.6rem);
+  letter-spacing: 0;
+}
+.offer-card__note {
+  margin: var(--space-4) 0 var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+  text-align: center;
+  font-size: var(--fs-sm);
+  color: var(--color-text-soft);
+}
+.offer-rows { display: flex; flex-direction: column; gap: var(--space-5); }
+.offer-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+.offer-row__label { font-size: var(--fs-base); color: var(--color-text); }
+.offer-row__prices {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  white-space: nowrap;
+}
+.offer-row__old {
+  min-width: 3.4em;
+  text-align: right;
+  font-size: var(--fs-sm);
+  color: var(--color-muted);
+}
+.offer-row__new {
+  min-width: 2.8em;
+  text-align: right;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--color-danger);
+}
+.offer-row__unit { font-size: var(--fs-sm); color: var(--color-muted); }
+.offer-card__terms {
+  margin: var(--space-5) 0 var(--space-5);
+  font-size: var(--fs-sm);
+  font-style: italic;
+  color: var(--color-muted);
+}
+
+/* Carte abonnements */
+.subs-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+}
+.subs-card__eyebrow {
+  margin: 0 0 var(--space-5);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+.subs-rows { display: flex; flex-direction: column; }
+.subs-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.subs-row:first-child { padding-top: 0; }
+.subs-row:last-child { border-bottom: 0; }
+.subs-row__label { font-size: var(--fs-base); color: var(--color-text); }
+.subs-row__price { display: flex; align-items: baseline; gap: var(--space-2); }
+.subs-row__price strong {
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--color-text);
+}
+.subs-row__unit { font-size: var(--fs-sm); color: var(--color-muted); }
+.subs-row__terms {
+  font-size: var(--fs-xs);
+  font-style: italic;
+  color: var(--color-muted);
 }
 
 .price-strike {
@@ -912,6 +1036,8 @@ ul { padding: 0; margin: 0; list-style: none; }
     font-size: var(--fs-base);
   }
   .grid--2, .grid--3, .grid--4 { grid-template-columns: 1fr; }
+  .offers--split { grid-template-columns: 1fr; }
+  .offer-card, .subs-card { padding: var(--space-5); }
   .form__row { grid-template-columns: 1fr; }
   .site-footer__grid { grid-template-columns: 1fr; }
   .section { padding: var(--space-7) 0; }

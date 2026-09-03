@@ -7,6 +7,14 @@
   <%- include('partials/header') %>
 
   <main id="main">
+    <% if (promoActive) { %>
+    <div class="promo-banner">
+      <div class="container">
+        <p class="promo-banner__text"><strong>Offre portes ouvertes</strong> valable du 18 septembre au 20 septembre inclus — <strong>-15%</strong> sur les premiers inscrits</p>
+      </div>
+    </div>
+    <% } %>
+
     <section class="page-hero">
       <div class="container">
         <h1 class="page-hero__title">Tarifs</h1>
@@ -15,74 +23,92 @@
       </div>
     </section>
 
-    <% if (promoActive) { %>
-    <section class="section section--soft" style="padding-bottom: var(--space-3);">
-      <div class="container">
-        <article class="pricing-block pricing-block--feature" style="max-width: 640px; margin: 0 auto;">
-          <div class="pricing-block__head" style="width: 100%;">
-            <span class="eyebrow">Offre portes ouvertes</span>
-            <h2 class="pricing-block__title">18, 19 &amp; 20 septembre</h2>
-            <p class="pricing-block__hint">Tarifs exclusifs réservés aux 30 premiers abonnés</p>
-          </div>
-          <ul class="pricing-list" style="width: 100%;">
-            <li>
-              <span class="pricing-list__label">4 séances par mois</span>
-              <span class="pricing-list__value"><span class="price-strike">109€</span><strong class="price-promo">99€</strong> / mois</span>
-            </li>
-            <li>
-              <span class="pricing-list__label">8 séances par mois</span>
-              <span class="pricing-list__value"><span class="price-strike">199€</span><strong class="price-promo">179€</strong> / mois</span>
-            </li>
-            <li>
-              <span class="pricing-list__label">12 séances par mois</span>
-              <span class="pricing-list__value"><span class="price-strike">249€</span><strong class="price-promo">229€</strong> / mois</span>
-            </li>
-            <li>
-              <span class="pricing-list__label">Illimité</span>
-              <span class="pricing-list__value"><span class="price-strike">399€</span><strong class="price-promo">369€</strong> / mois</span>
-            </li>
-          </ul>
-          <p class="pricing-block__footnote">Engagement de 6 mois</p>
-          <a href="https://backoffice.bsport.io/m/Breathe%20Studio/5798/pass/" class="btn btn--primary pricing-block__cta" target="_blank" rel="noopener">Réserver ma place<span class="pricing-block__cta-arrow" aria-hidden="true">→</span></a>
-        </article>
-      </div>
-    </section>
-    <% } %>
-
-    <section class="section <%= promoActive ? '' : 'section--soft' %>" style="<%= promoActive ? 'padding-top: 0;' : '' %>">
-      <div class="container">
-        <article class="pricing-block" style="max-width: 640px; margin: 0 auto;">
-          <span class="eyebrow">Abonnements</span>
-          <ul class="pricing-list">
-            <li>
-              <span class="pricing-list__label">4 séances par mois</span>
-              <span class="pricing-list__value"><strong>109€</strong> / mois</span>
-              <span class="pricing-block__footnote">Engagement de 6 mois</span>
-            </li>
-            <li>
-              <span class="pricing-list__label">8 séances par mois</span>
-              <span class="pricing-list__value"><strong>199€</strong> / mois</span>
-              <span class="pricing-block__footnote">Engagement de 6 mois</span>
-            </li>
-            <li>
-              <span class="pricing-list__label">12 séances par mois</span>
-              <span class="pricing-list__value"><strong>249€</strong> / mois</span>
-              <span class="pricing-block__footnote">Engagement de 6 mois</span>
-            </li>
-            <li>
-              <span class="pricing-list__label">Abonnement illimité</span>
-              <span class="pricing-list__value"><strong>399€</strong> / mois</span>
-              <span class="pricing-block__footnote">Engagement de 6 mois<br />1 séance maximum par jour</span>
-            </li>
-          </ul>
-          <a href="https://backoffice.bsport.io/m/Breathe%20Studio/5798/pass/" class="btn btn--primary pricing-block__cta" target="_blank" rel="noopener">Réserver ma place<span class="pricing-block__cta-arrow" aria-hidden="true">→</span></a>
-        </article>
-      </div>
-    </section>
-
     <section class="section section--soft">
       <div class="container">
-        <div style="max-width: 400px; margin: 0 auto;">
+        <div class="offers <%= promoActive ? 'offers--split' : 'offers--single' %>">
+
+          <% if (promoActive) { %>
+          <article class="offer-card">
+            <div class="offer-card__body">
+              <p class="offer-card__eyebrow">Offre portes ouvertes</p>
+              <h2 class="offer-card__title">18, 19 &amp; 20 septembre</h2>
+              <p class="offer-card__note">Tarifs exclusifs réservés aux 30 premiers abonnés</p>
+
+              <ul class="offer-rows">
+                <li class="offer-row">
+                  <span class="offer-row__label">4 séances par mois</span>
+                  <span class="offer-row__prices">
+                    <s class="offer-row__old">109€</s>
+                    <strong class="offer-row__new">99€</strong>
+                    <span class="offer-row__unit">/ mois</span>
+                  </span>
+                </li>
+                <li class="offer-row">
+                  <span class="offer-row__label">8 séances par mois</span>
+                  <span class="offer-row__prices">
+                    <s class="offer-row__old">199€</s>
+                    <strong class="offer-row__new">179€</strong>
+                    <span class="offer-row__unit">/ mois</span>
+                  </span>
+                </li>
+                <li class="offer-row">
+                  <span class="offer-row__label">12 séances par mois</span>
+                  <span class="offer-row__prices">
+                    <s class="offer-row__old">249€</s>
+                    <strong class="offer-row__new">229€</strong>
+                    <span class="offer-row__unit">/ mois</span>
+                  </span>
+                </li>
+                <li class="offer-row">
+                  <span class="offer-row__label">Illimité</span>
+                  <span class="offer-row__prices">
+                    <s class="offer-row__old">399€</s>
+                    <strong class="offer-row__new">369€</strong>
+                    <span class="offer-row__unit">/ mois</span>
+                  </span>
+                </li>
+              </ul>
+
+              <p class="offer-card__terms">Engagement de 6 mois</p>
+            </div>
+            <a href="https://backoffice.bsport.io/m/Breathe%20Studio/5798/pass/" class="btn btn--primary pricing-block__cta" target="_blank" rel="noopener">Profiter de l’offre<span class="pricing-block__cta-arrow" aria-hidden="true">→</span></a>
+          </article>
+          <% } %>
+
+          <article class="subs-card">
+            <p class="subs-card__eyebrow">Abonnements</p>
+            <ul class="subs-rows">
+              <li class="subs-row">
+                <span class="subs-row__label">4 séances par mois</span>
+                <span class="subs-row__price"><strong>109€</strong><span class="subs-row__unit">/ mois</span></span>
+                <span class="subs-row__terms">Engagement de 6 mois</span>
+              </li>
+              <li class="subs-row">
+                <span class="subs-row__label">8 séances par mois</span>
+                <span class="subs-row__price"><strong>199€</strong><span class="subs-row__unit">/ mois</span></span>
+                <span class="subs-row__terms">Engagement de 6 mois</span>
+              </li>
+              <li class="subs-row">
+                <span class="subs-row__label">12 séances par mois</span>
+                <span class="subs-row__price"><strong>249€</strong><span class="subs-row__unit">/ mois</span></span>
+                <span class="subs-row__terms">Engagement de 6 mois</span>
+              </li>
+              <li class="subs-row">
+                <span class="subs-row__label">Abonnement illimité</span>
+                <span class="subs-row__price"><strong>399€</strong><span class="subs-row__unit">/ mois</span></span>
+                <span class="subs-row__terms">Engagement de 6 mois · 1 séance maximum par jour</span>
+              </li>
+            </ul>
+            <a href="https://backoffice.bsport.io/m/Breathe%20Studio/5798/pass/" class="btn btn--primary pricing-block__cta" target="_blank" rel="noopener">Réserver ma place<span class="pricing-block__cta-arrow" aria-hidden="true">→</span></a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid grid--2 offers__packs">
 
           <!-- Ancien pack, remis en avant à la place du Pack Découverte le moment venu si besoin :
           <article class="pricing-block pricing-block--feature">
@@ -123,9 +149,7 @@
             <a href="https://backoffice.bsport.io/pass-express-checkout/5798/762862/paymentPack" class="btn btn--primary pricing-block__cta" target="_blank" rel="noopener">Réserver ma place<span class="pricing-block__cta-arrow" aria-hidden="true">→</span></a>
           </article>
 
-        </div>
-
-        <!-- Ancien Pack Découverte (99€ les 3 séances), remplacé et remonté en position de pack vedette ci-dessus :
+          <!-- Ancien Pack Découverte (99€ les 3 séances), remplacé et remonté en position de pack vedette ci-dessus :
         <article class="pricing-block">
           <span class="eyebrow">Pack Découverte</span>
           <p class="pricing-block__price">99€</p>
@@ -157,8 +181,6 @@
           <a href="https://backoffice.bsport.io/m/Breathe%20Studio/5798/pass/" class="btn btn--primary pricing-block__cta" target="_blank" rel="noopener">Réserver ma place<span class="pricing-block__cta-arrow" aria-hidden="true">→</span></a>
         </article>
         -->
-
-        <div style="margin-top: var(--space-5); max-width: 560px; margin-left: auto; margin-right: auto;">
 
           <article class="pricing-block">
             <span class="eyebrow">Packs de séances</span>
