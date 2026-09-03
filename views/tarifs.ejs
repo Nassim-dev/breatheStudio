@@ -7,13 +7,13 @@
   <%- include('partials/header') %>
 
   <main id="main">
-    <% if (promoActive) { %>
+    <!-- <% if (promoActive) { %>
     <div class="promo-banner">
       <div class="container">
         <p class="promo-banner__text"><strong>Offre portes ouvertes</strong> valable du 18 septembre au 20 septembre inclus <strong>-15%</strong> sur les premiers inscrits</p>
       </div>
     </div>
-    <% } %>
+    <% } %> -->
 
     <section class="page-hero">
       <div class="container">
@@ -30,9 +30,9 @@
           <% if (promoActive) { %>
           <article class="offer-card">
             <div class="offer-card__body">
-              <p class="offer-card__eyebrow">Offre portes ouvertes</p>
+              <p class="offer-card__eyebrow">Offre portes ouvertes - sur les abonnements</p>
               <h2 class="offer-card__title">18, 19 &amp; 20 septembre</h2>
-              <p class="offer-card__note">Tarifs exclusifs réservés aux 30 premiers abonnés</p>
+              <p class="offer-card__note">Tarifs exclusifs réservés aux 30 premières souscriptions</p>
 
               <ul class="offer-rows">
                 <li class="offer-row">
@@ -71,7 +71,7 @@
 
               <p class="offer-card__terms">Engagement de 6 mois</p>
             </div>
-            <a href="https://backoffice.bsport.io/m/Breathe%20Studio/5798/pass/" class="btn btn--primary pricing-block__cta" target="_blank" rel="noopener">Profiter de l’offre<span class="pricing-block__cta-arrow" aria-hidden="true">→</span></a>
+            <a href="https://backoffice.bsport.io/m/Breathe%20Studio/5798/subscription" class="btn btn--primary pricing-block__cta" target="_blank" rel="noopener">Profiter de l’offre<span class="pricing-block__cta-arrow" aria-hidden="true">→</span></a>
           </article>
           <% } %>
 
@@ -99,7 +99,7 @@
                 <span class="subs-row__terms">Engagement de 6 mois · 1 séance maximum par jour</span>
               </li>
             </ul>
-            <a href="https://backoffice.bsport.io/m/Breathe%20Studio/5798/pass/" class="btn btn--primary pricing-block__cta" target="_blank" rel="noopener">Réserver ma place<span class="pricing-block__cta-arrow" aria-hidden="true">→</span></a>
+            <a href="https://backoffice.bsport.io/m/Breathe%20Studio/5798/subscription" class="btn btn--primary pricing-block__cta" target="_blank" rel="noopener">Réserver ma place<span class="pricing-block__cta-arrow" aria-hidden="true">→</span></a>
           </article>
 
         </div>
